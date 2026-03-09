@@ -1,0 +1,30 @@
+
+> zero-carbon-landing@1.0.0 dev
+> vite
+
+Re-optimizing dependencies because vite config has changed
+
+  [32m[1mVITE[22m v5.4.21[39m  [2mready in [0m[1m454[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.0.7:[1m5173[22m/[39m
+[2m2:36:49 am[22m [33m[1m[vite][22m[39m [33mwarning: [33mDuplicate key "transition" in object literal[33m
+801|        transition: 'background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
+802|        opacity: isVisible ? 1 : 0,
+803|        transition: 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)'
+   |        ^
+804|      },
+805|      text: {
+[39m
+  Plugin: [35mvite:esbuild[39m
+  File: [36mC:/Users/rajes/.zencoder/Home.jsx[39m
+[2m2:36:49 am[22m [33m[1m[vite][22m[39m [33mwarning: [33mDuplicate key "display" in object literal[33m
+673|        cursor: 'pointer',
+674|        minHeight: '44px',
+675|        display: 'flex',
+   |        ^
+676|        alignItems: 'center',
+677|        WebkitTapHighlightColor: 'transparent'
+[39m
+  Plugin: [35mvite:esbuild[39m
+  File: [36mC:/Users/rajes/.zencoder/components/MegaMenuHeader.jsx[39m

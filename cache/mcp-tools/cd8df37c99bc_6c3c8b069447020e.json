@@ -1,0 +1,25 @@
+{
+  "configHash": "6c3c8b069447020e",
+  "serverName": "zencoder-rag-mcp",
+  "cachedAt": 1772110505007,
+  "tools": [
+    {
+      "name": "zencoder-rag-mcp__web_search",
+      "originalName": "web_search",
+      "description": "\n    Perform a web search to get up-to-date information about software development topics including:\n    - Latest releases and changes\n    - Security advisories\n    - Best practices\n    - Migration guides\n    - Performance benchmarks\n    - Community feedback\n\n    Only use it for questions that require current information beyond what's in documentation or the codebase.\n\n    Args:\n        query: The search query text\n\n    Returns:\n        Search results focusing on relevant technical content from trusted sources\n\n    Example queries:\n        \"What are the major changes in React 19?\"\n        \"Latest security advisories for Node.js LTS versions\"\n        \"Best practices for deploying FastAPI applications in 2024\"\n        \"Common issues when migrating from Vue 2 to Vue 3\"\n        \"Performance comparison between PostgreSQL 15 and 16\"\n        \"Breaking changes in the latest AWS SDK v3 release\"\n        \"How to implement this feature using Python Rio v0.10.6\n    ",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "serverName": "zencoder-rag-mcp"
+    }
+  ]
+}

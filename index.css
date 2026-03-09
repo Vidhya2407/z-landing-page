@@ -1,0 +1,79 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #F0F4F7;
+  color: #1d1d1f;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.btn-primary {
+  background-color: #00eaaf !important;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.btn-primary:hover {
+  background-color: #00846c !important;
+  transform: translateY(-1px);
+}
+.btn-secondary {
+  border-color: #00eaaf !important;
+  color: #00eaaf !important;
+  transition: all 0.3s ease;
+}
+.btn-secondary:hover {
+  border-color: #00846c !important;
+  color: #00846c !important;
+  background-color: rgba(0, 132, 108, 0.05) !important;
+}
+button[title*="eutsch"],
+button[title*="nglish"] {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+button[title*="eutsch"]:hover,
+button[title*="nglish"]:hover {
+  opacity: 1 !important;
+  transform: scale(1.1);
+}
+
+/* Apple Minimal Theme Styles */
+[data-theme="dark"] body {
+  background: #121212;
+  color: #F5F5F7;
+}
+
+[data-theme="light"] body {
+  background: #F0F4F7;
+  color: #1D1D1F;
+}
+
+/* Smooth transitions for theme changes */
+* {
+  transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+              color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover effects for Apple minimal design */
+a:hover, button:hover {
+  opacity: 1 !important;
+}

@@ -1,0 +1,567 @@
+{
+  "models": [
+    {
+      "id": "auto",
+      "displayName": "Auto",
+      "model": "gemini-3-flash-preview",
+      "providerId": "gemini",
+      "actualModelId": "gemini-3-flash-preview",
+      "multiplier": 1,
+      "isHidden": false,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": "{% set content %}{% include 'models/gemini3-system.njk' ignore missing %}{% endset %}{% if content %}{{ content }}{% else %}{% include 'models/default-system.njk' %}{% endif %}",
+      "taskComplexity": null,
+      "parameters": {
+        "temperature": 1,
+        "thinking": null,
+        "reasoning": null,
+        "effort": null,
+        "extraHeaders": null,
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "auto-plus",
+      "displayName": "Auto+",
+      "model": "claude-sonnet-4-6",
+      "providerId": "anthropic",
+      "actualModelId": "sonnet-4-6-think",
+      "multiplier": 2.5,
+      "isHidden": false,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": null,
+      "taskComplexity": null,
+      "parameters": {
+        "temperature": 1,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "reasoning": null,
+        "effort": "medium",
+        "extraHeaders": {
+          "anthropic-beta": "interleaved-thinking-2025-05-14"
+        },
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "sonnet-4",
+      "displayName": "Sonnet 4",
+      "model": "claude-sonnet-4-20250514",
+      "providerId": "anthropic",
+      "actualModelId": null,
+      "multiplier": 2,
+      "isHidden": true,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": null,
+      "taskComplexity": null,
+      "parameters": null
+    },
+    {
+      "id": "sonnet-4-think",
+      "displayName": "Sonnet 4",
+      "model": "claude-sonnet-4-20250514",
+      "providerId": "anthropic",
+      "actualModelId": null,
+      "multiplier": 3,
+      "isHidden": true,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": null,
+      "taskComplexity": null,
+      "parameters": {
+        "temperature": 1,
+        "thinking": {
+          "type": "enabled",
+          "budgetTokens": 4096
+        },
+        "reasoning": null,
+        "effort": null,
+        "extraHeaders": {
+          "anthropic-beta": "interleaved-thinking-2025-05-14"
+        },
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "sonnet-4-5",
+      "displayName": "Sonnet 4.5",
+      "model": "claude-sonnet-4-5-20250929",
+      "providerId": "anthropic",
+      "actualModelId": null,
+      "multiplier": 2,
+      "isHidden": true,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": null,
+      "taskComplexity": null,
+      "parameters": null
+    },
+    {
+      "id": "haiku-4-5-think",
+      "displayName": "Haiku 4.5",
+      "model": "claude-haiku-4-5-20251001",
+      "providerId": "anthropic",
+      "actualModelId": null,
+      "multiplier": 1,
+      "isHidden": false,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": null,
+      "taskComplexity": [
+        "easy"
+      ],
+      "parameters": {
+        "temperature": 1,
+        "thinking": {
+          "type": "enabled",
+          "budgetTokens": 4096
+        },
+        "reasoning": null,
+        "effort": null,
+        "extraHeaders": {
+          "anthropic-beta": "interleaved-thinking-2025-05-14"
+        },
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "sonnet-4-5-think",
+      "displayName": "Sonnet 4.5",
+      "model": "claude-sonnet-4-5-20250929",
+      "providerId": "anthropic",
+      "actualModelId": null,
+      "multiplier": 3,
+      "isHidden": true,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": null,
+      "taskComplexity": null,
+      "parameters": {
+        "temperature": 1,
+        "thinking": {
+          "type": "enabled",
+          "budgetTokens": 4096
+        },
+        "reasoning": null,
+        "effort": null,
+        "extraHeaders": {
+          "anthropic-beta": "interleaved-thinking-2025-05-14"
+        },
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "sonnet-4-6-think",
+      "displayName": "Sonnet 4.6",
+      "model": "claude-sonnet-4-6",
+      "providerId": "anthropic",
+      "actualModelId": null,
+      "multiplier": 3,
+      "isHidden": false,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": null,
+      "taskComplexity": [
+        "medium"
+      ],
+      "parameters": {
+        "temperature": 1,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "reasoning": null,
+        "effort": "medium",
+        "extraHeaders": {
+          "anthropic-beta": "interleaved-thinking-2025-05-14"
+        },
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "opus-4-5-think",
+      "displayName": "Opus 4.5",
+      "model": "claude-opus-4-5-20251101",
+      "providerId": "anthropic",
+      "actualModelId": null,
+      "multiplier": 5,
+      "isHidden": true,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": null,
+      "taskComplexity": null,
+      "parameters": {
+        "temperature": 1,
+        "thinking": {
+          "type": "enabled",
+          "budgetTokens": 4096
+        },
+        "reasoning": null,
+        "effort": null,
+        "extraHeaders": {
+          "anthropic-beta": "interleaved-thinking-2025-05-14"
+        },
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "opus-4-6-think",
+      "displayName": "Opus 4.6",
+      "model": "claude-opus-4-6",
+      "providerId": "anthropic",
+      "actualModelId": null,
+      "multiplier": 5,
+      "isHidden": false,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": null,
+      "taskComplexity": [
+        "hard"
+      ],
+      "parameters": {
+        "temperature": 1,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "reasoning": null,
+        "effort": null,
+        "extraHeaders": {
+          "anthropic-beta": "interleaved-thinking-2025-05-14"
+        },
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "gemini-3-pro-preview",
+      "displayName": "Gemini Pro 3.0",
+      "model": "gemini-3-pro-preview",
+      "providerId": "gemini",
+      "actualModelId": null,
+      "multiplier": 2,
+      "isHidden": true,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": "{% set content %}{% include 'models/gemini3-system.njk' ignore missing %}{% endset %}{% if content %}{{ content }}{% else %}{% include 'models/default-system.njk' %}{% endif %}",
+      "taskComplexity": null,
+      "parameters": {
+        "temperature": 1,
+        "thinking": null,
+        "reasoning": null,
+        "effort": null,
+        "extraHeaders": null,
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "gemini-3-1-pro-preview",
+      "displayName": "Gemini Pro 3.1",
+      "model": "gemini-3.1-pro-preview",
+      "providerId": "gemini",
+      "actualModelId": null,
+      "multiplier": 2,
+      "isHidden": true,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": "{% set content %}{% include 'models/gemini3-system.njk' ignore missing %}{% endset %}{% if content %}{{ content }}{% else %}{% include 'models/default-system.njk' %}{% endif %}",
+      "taskComplexity": null,
+      "parameters": {
+        "temperature": 1,
+        "thinking": null,
+        "reasoning": null,
+        "effort": null,
+        "extraHeaders": null,
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "gemini-3-1-pro-preview-customtools",
+      "displayName": "Gemini Pro 3.1",
+      "model": "gemini-3.1-pro-preview-customtools",
+      "providerId": "gemini",
+      "actualModelId": null,
+      "multiplier": 2,
+      "isHidden": false,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": "{% set content %}{% include 'models/gemini3-system.njk' ignore missing %}{% endset %}{% if content %}{{ content }}{% else %}{% include 'models/default-system.njk' %}{% endif %}",
+      "taskComplexity": [
+        "hard"
+      ],
+      "parameters": {
+        "temperature": 1,
+        "thinking": null,
+        "reasoning": null,
+        "effort": null,
+        "extraHeaders": null,
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "gemini-3-flash-preview",
+      "displayName": "Gemini Flash 3.0",
+      "model": "gemini-3-flash-preview",
+      "providerId": "gemini",
+      "actualModelId": null,
+      "multiplier": 1,
+      "isHidden": false,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": "{% set content %}{% include 'models/gemini3-system.njk' ignore missing %}{% endset %}{% if content %}{{ content }}{% else %}{% include 'models/default-system.njk' %}{% endif %}",
+      "taskComplexity": [
+        "easy",
+        "medium"
+      ],
+      "parameters": {
+        "temperature": 1,
+        "thinking": null,
+        "reasoning": null,
+        "effort": null,
+        "extraHeaders": null,
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "gpt-5-1-codex-mini",
+      "displayName": "GPT-5.1 Codex mini",
+      "model": "gpt-5.1-codex-mini",
+      "providerId": "openai",
+      "actualModelId": null,
+      "multiplier": 0.5,
+      "isHidden": false,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": "{% include 'models/gpt5-system.njk' %}",
+      "taskComplexity": [
+        "easy"
+      ],
+      "parameters": {
+        "temperature": null,
+        "thinking": null,
+        "reasoning": {
+          "effort": "medium"
+        },
+        "effort": null,
+        "extraHeaders": null,
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "gpt-5-1-codex-max",
+      "displayName": "GPT-5.1 Codex Max",
+      "model": "gpt-5.1-codex-max",
+      "providerId": "openai",
+      "actualModelId": null,
+      "multiplier": 1.5,
+      "isHidden": false,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": "{% include 'models/gpt5-system.njk' %}",
+      "taskComplexity": [
+        "medium"
+      ],
+      "parameters": {
+        "temperature": null,
+        "thinking": null,
+        "reasoning": {
+          "effort": "medium"
+        },
+        "effort": null,
+        "extraHeaders": null,
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "gpt-5-2-codex",
+      "displayName": "GPT-5.2 Codex",
+      "model": "gpt-5.2-codex",
+      "providerId": "openai",
+      "actualModelId": null,
+      "multiplier": 2,
+      "isHidden": true,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": "{% include 'models/gpt5-system.njk' %}",
+      "taskComplexity": null,
+      "parameters": {
+        "temperature": null,
+        "thinking": null,
+        "reasoning": {
+          "effort": "medium"
+        },
+        "effort": null,
+        "extraHeaders": null,
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "gpt-5-3-codex",
+      "displayName": "GPT-5.3 Codex",
+      "model": "gpt-5.3-codex",
+      "providerId": "openai",
+      "actualModelId": null,
+      "multiplier": 2,
+      "isHidden": false,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": "{% include 'models/gpt5-system.njk' %}",
+      "taskComplexity": [
+        "hard"
+      ],
+      "parameters": {
+        "temperature": null,
+        "thinking": null,
+        "reasoning": {
+          "effort": "medium"
+        },
+        "effort": null,
+        "extraHeaders": null,
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "grok-code-fast",
+      "displayName": "Grok Code Fast 1",
+      "model": "grok-code-fast-1",
+      "providerId": "xai",
+      "actualModelId": null,
+      "multiplier": 0.25,
+      "isHidden": false,
+      "capabilities": [],
+      "systemPrompt": null,
+      "taskComplexity": [
+        "easy"
+      ],
+      "parameters": {
+        "temperature": 0,
+        "thinking": null,
+        "reasoning": null,
+        "effort": null,
+        "extraHeaders": null,
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": null,
+        "maxOutputTokens": null
+      }
+    },
+    {
+      "id": "generate-name",
+      "displayName": "Cheap model for generating names (e.g. chat name)",
+      "model": "grok-code-fast-1",
+      "providerId": "xai",
+      "actualModelId": null,
+      "multiplier": 0,
+      "isHidden": true,
+      "capabilities": [],
+      "systemPrompt": null,
+      "taskComplexity": null,
+      "parameters": {
+        "temperature": 0,
+        "thinking": null,
+        "reasoning": null,
+        "effort": null,
+        "extraHeaders": null,
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": 4000,
+        "maxOutputTokens": 20
+      }
+    },
+    {
+      "id": "generate-name-v2",
+      "displayName": "Cheap model for generating names (e.g. chat name)",
+      "model": "gpt-5-nano-2025-08-07",
+      "providerId": "openai",
+      "actualModelId": null,
+      "multiplier": 0,
+      "isHidden": true,
+      "capabilities": [
+        "imagesInput"
+      ],
+      "systemPrompt": null,
+      "taskComplexity": null,
+      "parameters": {
+        "temperature": null,
+        "thinking": null,
+        "reasoning": {
+          "effort": "minimal"
+        },
+        "effort": null,
+        "extraHeaders": null,
+        "thinkingBudget": null,
+        "serviceTier": null,
+        "maxInputChars": 4000,
+        "maxOutputTokens": null
+      }
+    }
+  ],
+  "gatewayUrl": "https://api.zencoder.ai"
+}

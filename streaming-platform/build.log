@@ -1,0 +1,37 @@
+
+> streaming-platform@1.0.0 build
+> next build
+
+   ▲ Next.js 15.1.6
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/12) ...
+   Generating static pages (3/12) 
+   Generating static pages (6/12) 
+   Generating static pages (9/12) 
+ ✓ Generating static pages (12/12)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    1.99 kB         151 kB
+├ ○ /_not-found                          979 B           106 kB
+├ ○ /dashboard                           920 B           106 kB
+├ ○ /gaming                              337 B           106 kB
+├ ○ /live                                142 B           106 kB
+├ ○ /meetings                            142 B           106 kB
+├ ○ /music                               993 B           146 kB
+├ ○ /shorts                              1.03 kB         146 kB
+├ ○ /sports                              142 B           106 kB
+└ ○ /videos                              157 kB          262 kB
++ First Load JS shared by all            105 kB
+  ├ chunks/4bd1b696-aaf09b882924c802.js  52.9 kB
+  ├ chunks/517-eab89bfde23a58df.js       50.5 kB
+  └ other shared chunks (total)          1.98 kB
+
+
+○  (Static)  prerendered as static content
+

@@ -1,0 +1,11 @@
+{
+  "/page": "app/page.js",
+  "/shorts/page": "app/shorts/page.js",
+  "/music/page": "app/music/page.js",
+  "/sports/page": "app/sports/page.js",
+  "/movies/page": "app/movies/page.js",
+  "/meetings/page": "app/meetings/page.js",
+  "/gaming/page": "app/gaming/page.js",
+  "/live/page": "app/live/page.js",
+  "/marketplace/page": "app/marketplace/page.js"
+}

@@ -1,0 +1,204 @@
+================================================================================
+ZERO-CARBON PLATFORM - WEBSITE PREVIEW DESCRIPTION
+================================================================================
+
+SERVER STATUS: ✅ RUNNING at http://localhost:5173/
+
+================================================================================
+WHAT YOU SHOULD SEE WHEN YOU OPEN http://localhost:5173/
+================================================================================
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ HEADER (Fixed, Glass-morphism effect)                                    │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  [Z Logo] Zero-Carbon     Platform Technology Sustainability Creators   │
+│                          Investors About Contact    [🇬🇧] [Join Green]  │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ HERO SECTION (Full-width, Renewable Energy Background Image)            │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│                  The World's First Zero-Carbon                          │
+│                  Streaming & Digital Platform                           │
+│                                                                          │
+│              Powered by AI, Blockchain & Green Infrastructure           │
+│                                                                          │
+│        [Start Streaming Green]  [Explore Carbon Impact]                 │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ VALUE PROPOSITIONS (4 Cards)                                            │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐      │
+│  │     🤖      │ │     🌱      │ │     ⚡      │ │     ☀️      │      │
+│  │             │ │             │ │             │ │             │      │
+│  │ AI-Optimized│ │   Carbon    │ │    Web3     │ │Solar & Wind │      │
+│  │ Low-Energy  │ │   Credit    │ │   Creator   │ │  Powered    │      │
+│  │  Streaming  │ │ Marketplace │ │   Economy   │ │Data Centers │      │
+│  │             │ │             │ │             │ │             │      │
+│  └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘      │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ CARBON IMPACT SECTION (Full-screen Nature Background, Dark Overlay)     │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│                    Every Stream Saves the Planet                        │
+│                                                                          │
+│       Real-time environmental impact powered by renewable energy        │
+│                                                                          │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐                       │
+│  │             │ │             │ │             │                       │
+│  │     🌍      │ │     ⚡      │ │     🌳      │                       │
+│  │             │ │             │ │             │                       │
+│  │ 2,500,000+  │ │     67%     │ │  112,000+   │                       │
+│  │kg CO₂ Saved│ │Energy Reduced│ │Trees Planted│                       │
+│  │             │ │             │ │             │                       │
+│  └─────────────┘ └─────────────┘ └─────────────┘                       │
+│                                                                          │
+│           Energy Consumption Per Stream                                 │
+│                                                                          │
+│  Traditional Streaming: [████████████████████] 100%                     │
+│                        High carbon footprint                            │
+│                                                                          │
+│  Zero-Carbon Platform:  [███] 15%                                       │
+│                        Carbon-neutral streaming                         │
+│                                                                          │
+│              ✓ 85% reduction in energy consumption                      │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+... (More sections: Platform Features, How It Works, Call to Action)
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ FOOTER                                                                   │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│  Platform    Company       Resources      Legal                         │
+│  Technology  About         Sustainability Privacy                       │
+│  ...         ...           ...            ...                           │
+│                                                                          │
+│  © 2025 Zero-Carbon UG. All rights reserved.                            │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+COLOR SCHEME
+================================================================================
+Primary Green:  #00eaaf (Mint/Turquoise)
+Dark Teal:      #00846c
+Text:           #1d1d1f (Near Black)
+Background:     #ffffff (White)
+Gray:           #6e6e73
+
+================================================================================
+ANIMATIONS YOU SHOULD SEE
+================================================================================
+✓ Logo slides from left on page load
+✓ Nav links cascade down with stagger effect
+✓ Language button (🇬🇧) slides from right
+✓ Cards animate into view as you scroll
+✓ Hover over nav links shows gradient underline
+✓ Hover over cards lifts them slightly
+✓ Counters animate from 0 to target numbers
+✓ Floating icons pulse gently
+
+================================================================================
+INTERACTIVE FEATURES
+================================================================================
+✓ Click 🇬🇧 → Switches to 🇩🇪 (German language)
+✓ Click navigation links → Navigate to different pages
+✓ Scroll down → Reveals sections with animations
+✓ Hover buttons → Color changes to dark teal
+
+================================================================================
+ALL 8 PAGES
+================================================================================
+1. Home         - Main landing page (described above)
+2. Platform     - Platform features and capabilities
+3. Technology   - Technical infrastructure details
+4. Sustainability - Environmental impact and practices
+5. Creators     - Information for content creators
+6. Investors    - Investment opportunities and metrics
+7. Contact      - Contact form and methods
+8. About        - Company history (2019-2025 timeline)
+
+================================================================================
+HOW TO ACCESS
+================================================================================
+
+Method 1: Main Website
+  → Open browser
+  → Navigate to: http://localhost:5173/
+  → Should load immediately
+
+Method 2: Status Check Page
+  → Navigate to: http://localhost:5173/status.html
+  → Click "Open Main Website" button
+
+Method 3: Direct Page Access
+  → http://localhost:5173/#platform
+  → http://localhost:5173/#technology
+  → http://localhost:5173/#about
+  → (etc.)
+
+================================================================================
+IF YOU SEE A BLANK PAGE
+================================================================================
+
+1. Press F12 (Opens Developer Tools)
+2. Click "Console" tab
+3. Look for RED error messages
+4. Copy and send me the error text
+
+Common errors:
+  - "Failed to resolve module" → Import path issue
+  - "Unexpected token" → Syntax error
+  - "Cannot read property" → Missing data/component
+  - Nothing loads + no errors → CSP blocking scripts
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+✓ Server is running: YES (confirmed at http://localhost:5173/)
+✓ Files exist: YES (all JSX components present)
+✓ Syntax valid: LIKELY (no build errors reported)
+
+Possible issues:
+  □ Browser extensions blocking (try Incognito mode)
+  □ Cached files (press Ctrl+Shift+R to hard refresh)
+  □ Firewall blocking localhost
+  □ JavaScript disabled in browser
+  □ React error causing crash (check F12 Console)
+
+================================================================================
+VERIFICATION STEPS
+================================================================================
+
+Step 1: Can you access http://localhost:5173/status.html?
+        → YES = Server works
+        → NO = Network/firewall issue
+
+Step 2: When you open http://localhost:5173/ do you see:
+        → White page with content = SUCCESS ✅
+        → Blank white page = Check F12 Console for errors
+        → "Cannot connect" = Server not running
+
+Step 3: Press F12 and check Console tab
+        → No errors = Website loaded successfully
+        → Red errors = Report them to me
+
+================================================================================
+
+I CANNOT physically view the website. Only YOU can see what appears in your 
+browser and report errors. The server is confirmed running - the rest requires
+you to check your browser.
+
+================================================================================

@@ -1,0 +1,72 @@
+{
+  "configHash": "0e5a5ab7d79507c1",
+  "serverName": "zencoder-server",
+  "cachedAt": 1772110503678,
+  "tools": [
+    {
+      "name": "zencoder-server__get_diagnostics",
+      "originalName": "get_diagnostics",
+      "description": "Get language diagnostics from VS Code",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "uri": {
+            "description": "Optional file URI to get diagnostics for. If not provided, gets diagnostics for all files.",
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "serverName": "zencoder-server"
+    },
+    {
+      "name": "zencoder-server__get_open_editors",
+      "originalName": "get_open_editors",
+      "description": "Get information about currently open editors",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "serverName": "zencoder-server"
+    },
+    {
+      "name": "zencoder-server__ask_questions",
+      "originalName": "ask_questions",
+      "description": "Ask the user clarification questions through the IDE chat interface when you need more information to provide an optimal solution.\n\nThis tool serves two primary purposes:\n1. **Requirement Gathering**: When starting a new task, actively analyze whether more information is needed. If requirements are unclear, incomplete, or ambiguous, ask clarifying questions before proceeding.\n2. **General Information**: Gather any additional information needed during task execution.\n\nGuidelines for effective questions:\n1. Identify the most critical unclear aspect first\n2. Provide 2-4 specific answer options when applicable (leave empty array for free-text responses)\n3. Ask multiple related questions together, but avoid overwhelming the user (max 3-5 questions at once)\n4. Each question should be clear, specific, and focused\n\nExample usage for requirements:\nIf the user asks \"Build a function to filter data\", you might ask:\n- \"What kind of data should the function filter?\" with options: [\"A list of numbers\", \"A list of strings\", \"A list of objects\", \"Other\"]\n- \"What should happen with filtered items?\" with options: [\"Remove them\", \"Return them\", \"Transform them\"]\n\nThe tool will display questions in the originating chat session and wait indefinitely for user response or until the IDE is closed. Returns a map of questions to user answers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "description": "The question to ask the user"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "List of possible answer options. Use empty array for free-text responses"
+                }
+              },
+              "required": [
+                "question",
+                "options"
+              ]
+            },
+            "description": "Array of questions to ask the user"
+          }
+        },
+        "required": [
+          "questions"
+        ]
+      },
+      "serverName": "zencoder-server"
+    }
+  ]
+}
