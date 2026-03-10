@@ -33,6 +33,8 @@ export default function DualLayerHeader() {
   const [carbonSaved, setCarbonSaved] = React.useState(0);
   const [searchExpanded, setSearchExpanded] = React.useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [subscribeModalOpen, setSubscribeModalOpen] = React.useState(false);
+  const [email, setEmail] = React.useState('');
 
   const headerOpacity = useTransform(scrollY, [0, 100], [0.9, 0.98]);
 
@@ -53,6 +55,13 @@ export default function DualLayerHeader() {
   }, [pathname, activeMainCategory, setMainCategory]);
 
   const showSubHeader = activeMainCategory !== 'home';
+
+  const handleSubscribeSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log('Subscribing email:', email);
+    setSubscribeModalOpen(false);
+    setEmail('');
+  };
 
   return (
     <>
@@ -145,6 +154,22 @@ export default function DualLayerHeader() {
           {/* Right Section: Carbon Badge + Icons */}
           <div className="flex items-center gap-5">
             
+            {/* Subscribe now button */}
+            <motion.button
+              className="hidden md:flex items-center px-6 rounded-full font-bold text-[0.85rem] transition-all"
+              style={{
+                height: '44px',
+                background: 'rgb(0, 229, 186)',
+                color: '#0A141E',
+                boxShadow: '0 0 20px rgba(0, 229, 186, 0.15)'
+              }}
+              whileHover={{ scale: 1.04, boxShadow: '0 0 28px rgba(0, 229, 186, 0.25)' }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => setSubscribeModalOpen(true)}
+            >
+              Subscribe now
+            </motion.button>
+
             {/* Carbon Counter Badge - Compact */}
             <motion.div
               className="hidden md:flex items-center gap-2.5 px-4 rounded-full cursor-pointer"
@@ -346,6 +371,65 @@ export default function DualLayerHeader() {
 
       {/* Sub Header */}
       {showSubHeader && <SubHeader />}
+
+      {/* Subscribe Modal */}
+      <AnimatePresence>
+        {subscribeModalOpen && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSubscribeModalOpen(false)}
+              className="absolute inset-0 bg-black/60 backdrop-blur-md"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="relative w-full max-w-md overflow-hidden rounded-3xl p-8 shadow-2xl"
+              style={{
+                background: 'rgba(20, 30, 40, 0.95)',
+                border: '1px solid rgba(0, 229, 186, 0.2)',
+                backdropFilter: 'blur(20px)'
+              }}
+            >
+              <button 
+                onClick={() => setSubscribeModalOpen(false)}
+                className="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors"
+              >
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+
+              <h3 className="text-2xl font-bold text-white mb-6 pr-8">Subscribe now</h3>
+              
+              <form onSubmit={handleSubscribeSubmit} className="flex gap-3">
+                <input
+                  type="email"
+                  placeholder="enter email address"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-eco-green/50 transition-colors"
+                  autoFocus
+                />
+                <button
+                  type="submit"
+                  className="px-6 py-3 rounded-xl font-bold text-sm transition-all"
+                  style={{
+                    background: 'rgb(0, 229, 186)',
+                    color: '#0A141E'
+                  }}
+                >
+                  Submit
+                </button>
+              </form>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

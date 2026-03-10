@@ -34,6 +34,7 @@ import PageTransition from './components/PageTransition.jsx';
 import PageLayout from './components/PageLayout.jsx';
 import MegaMenuHeader from './components/MegaMenuHeader.jsx';
 import ScrollProgressBar from './components/ScrollProgressBar.jsx';
+import CookieConsent from './components/CookieConsent.jsx';
 import { ThemeProvider } from './context/ThemeContext.jsx';
 
 class ErrorBoundary extends React.Component {
@@ -174,6 +175,7 @@ const App = () => {
           </PageLayout>
           <FloatingHelpButton />
           <AccessibilityControls />
+          <CookieConsent />
         </SecurityProvider>
       </ThemeProvider>
     </ErrorBoundary>

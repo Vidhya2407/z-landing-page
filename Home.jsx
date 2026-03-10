@@ -67,6 +67,7 @@ const Hero = () => {
   const [loaded, setLoaded] = useState(false);
   const [hoveredPrimaryBtn, setHoveredPrimaryBtn] = useState(false);
   const [hoveredSecondaryBtn, setHoveredSecondaryBtn] = useState(false);
+  const [hoveredSubscribeBtn, setHoveredSubscribeBtn] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const [isTablet, setIsTablet] = useState(window.innerWidth > 768 && window.innerWidth <= 1024);
   let theme = 'light';
@@ -175,9 +176,14 @@ const Hero = () => {
       transform: isHovered ? 'translateY(-2px)' : 'translateY(0)',
       boxShadow: isHovered ? '0 4px 12px rgba(0, 234, 175, 0.3)' : '0 2px 8px rgba(0, 0, 0, 0.08)',
       transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
-      minWidth: isMobile ? '100%' : '180px',
+      minWidth: isMobile ? '100%' : '220px',
+      height: isMobile ? 'auto' : '52px',
       textAlign: 'center',
       whiteSpace: 'nowrap',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      boxSizing: 'border-box',
     }),
     secondaryButton: (isHovered) => ({
       background: isHovered ? 'rgba(0, 234, 175, 0.12)' : 'transparent',
@@ -198,7 +204,8 @@ const Hero = () => {
       WebkitBackdropFilter: 'blur(8px)',
       transform: isHovered ? 'translateX(4px)' : 'translateX(0)',
       transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
-      minWidth: isMobile ? '100%' : '180px',
+      minWidth: isMobile ? '100%' : '220px',
+      height: isMobile ? 'auto' : '52px',
       textAlign: 'center',
       whiteSpace: 'nowrap',
       boxSizing: 'border-box',
@@ -232,6 +239,14 @@ const Hero = () => {
           >
             {t('home.heroSecondaryBtn')} →
           </a>
+          <button 
+            style={styles.primaryButton(hoveredSubscribeBtn)}
+            onMouseEnter={() => setHoveredSubscribeBtn(true)}
+            onMouseLeave={() => setHoveredSubscribeBtn(false)}
+            onClick={() => window.dispatchEvent(new CustomEvent('open-subscribe-modal'))}
+          >
+            {t('nav.subscribe')}
+          </button>
         </div>
       </div>
     </section>
