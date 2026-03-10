@@ -14,7 +14,11 @@ export const translations = {
       ourImpact: 'Our Impact',
       joinAsCreator: 'Join as Creator',
       invest: 'Invest',
-      getInTouch: 'Get in Touch'
+      getInTouch: 'Get in Touch',
+      subscribe: 'Subscribe now',
+      emailPlaceholder: 'enter email address',
+      submit: 'Submit',
+      newsletterConsent: 'I would like to receive news and updates via email'
     },
     home: {
       heroTitle: "The World's First Zero-Carbon Streaming & Digital Platform",
@@ -799,6 +803,23 @@ export const translations = {
       cookiePolicy: 'Cookie Policy',
       dataProtection: 'Data Protection',
       accessibility: 'Accessibility'
+    },
+    cookies: {
+      title: 'Cookie Settings',
+      description: 'We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking "Accept All", you consent to our use of cookies.',
+      essential: 'Essential Cookies',
+      essentialDesc: 'Authentication, security, and performance. Necessary for the website to function.',
+      analytics: 'Analytics Cookies',
+      analyticsDesc: 'Usage statistics and behavior analysis to improve our service.',
+      preference: 'Preference Cookies',
+      preferenceDesc: 'Remember your language, theme, and quality settings.',
+      marketing: 'Marketing Cookies',
+      marketingDesc: 'Targeted advertising and social media integration.',
+      acceptAll: 'Accept All',
+      declineAll: 'Decline Optional',
+      customize: 'Customize',
+      save: 'Save Preferences',
+      withdraw: 'Withdraw Consent'
     }
   },
   de: {
@@ -816,7 +837,11 @@ export const translations = {
       ourImpact: 'Unsere Wirkung',
       joinAsCreator: 'Als Creator Beitreten',
       invest: 'Investieren',
-      getInTouch: 'Kontakt Aufnehmen'
+      getInTouch: 'Kontakt Aufnehmen',
+      subscribe: 'Jetzt abonnieren',
+      emailPlaceholder: 'E-Mail-Adresse eingeben',
+      submit: 'Absenden',
+      newsletterConsent: 'Ich möchte Neuigkeiten und Updates per E-Mail erhalten'
     },
     home: {
       heroTitle: 'Die weltweit erste CO2-neutrale Streaming & Digital-Plattform',
@@ -1561,8 +1586,26 @@ export const translations = {
       productTitle: 'Produkt',
       companyTitle: 'Unternehmen',
       resourcesTitle: 'Ressourcen',
+      legalTitle: 'Rechtliches',
       languageTitle: 'Sprache',
       designedIn: 'Entworfen in Europa'
+    },
+    cookies: {
+      title: 'Cookie-Einstellungen',
+      description: 'Wir verwenden Cookies, um Ihr Surferlebnis zu verbessern, personalisierte Anzeigen oder Inhalte bereitzustellen und unseren Datenverkehr zu analysieren. Durch Klicken auf „Alle akzeptieren“ stimmen Sie unserer Verwendung von Cookies zu.',
+      essential: 'Notwendige Cookies',
+      essentialDesc: 'Authentifizierung, Sicherheit und Leistung. Notwendig für das Funktionieren der Website.',
+      analytics: 'Analyse-Cookies',
+      analyticsDesc: 'Nutzungsstatistiken und Verhaltensanalyse zur Verbesserung unseres Service.',
+      preference: 'Präferenz-Cookies',
+      preferenceDesc: 'Merken Sie sich Ihre Sprach-, Design- und Qualitätseinstellungen.',
+      marketing: 'Marketing-Cookies',
+      marketingDesc: 'Gezielte Werbung und Social-Media-Integration.',
+      acceptAll: 'Alle akzeptieren',
+      declineAll: 'Optionale ablehnen',
+      customize: 'Anpassen',
+      save: 'Einstellungen speichern',
+      withdraw: 'Einwilligung widerrufen'
     }
   }
 };

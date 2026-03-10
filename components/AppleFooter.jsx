@@ -4,7 +4,7 @@ import { useTheme } from '../context/ThemeContext.jsx';
 import { getTranslation } from '../translations/translations.js';
 
 const AppleFooter = () => {
-  const { language } = useLanguage();
+  const { language, setLanguage } = useLanguage();
   const [hoveredLink, setHoveredLink] = useState(null);
   let theme = 'light';
   
@@ -188,14 +188,16 @@ const AppleFooter = () => {
           <div style={styles.column}>
             <div style={styles.columnTitle}>{t('footer.languageTitle')}</div>
             <a 
-              style={styles.link(hoveredLink === 'en')}
+              style={styles.link(hoveredLink === 'en', language === 'en')}
+              onClick={() => setLanguage('en')}
               onMouseEnter={() => setHoveredLink('en')}
               onMouseLeave={() => setHoveredLink(null)}
             >
               {language === 'en' ? 'English' : 'Englisch'}
             </a>
             <a 
-              style={styles.link(hoveredLink === 'de')}
+              style={styles.link(hoveredLink === 'de', language === 'de')}
+              onClick={() => setLanguage('de')}
               onMouseEnter={() => setHoveredLink('de')}
               onMouseLeave={() => setHoveredLink(null)}
             >

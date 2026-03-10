@@ -29,6 +29,9 @@ const MegaMenuHeader = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [subscribeModalOpen, setSubscribeModalOpen] = useState(false);
+  const [email, setEmail] = useState('');
+  const [consent, setConsent] = useState(false);
   const menuRef = useRef(null);
 
   useEffect(() => {
@@ -77,6 +80,12 @@ const MegaMenuHeader = () => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  useEffect(() => {
+    const handleOpenSubscribeModal = () => setSubscribeModalOpen(true);
+    window.addEventListener('open-subscribe-modal', handleOpenSubscribeModal);
+    return () => window.removeEventListener('open-subscribe-modal', handleOpenSubscribeModal);
   }, []);
 
   const megaMenuContent = {
@@ -273,6 +282,14 @@ const MegaMenuHeader = () => {
     }
   };
 
+  const handleSubscribeSubmit = (e) => {
+    e.preventDefault();
+    console.log('Subscribing email:', email, 'Consent:', consent);
+    setSubscribeModalOpen(false);
+    setEmail('');
+    setConsent(false);
+  };
+
   const styles = {
     header: {
       position: 'fixed',
@@ -380,6 +397,24 @@ const MegaMenuHeader = () => {
       WebkitTapHighlightColor: 'transparent',
       lineHeight: '1',
     },
+    subscribeButton: (isHovered) => ({
+      backgroundColor: isHovered ? '#00846c' : '#00eaaf',
+      color: '#FFFFFF',
+      border: 'none',
+      padding: '0.4rem 1.2rem',
+      borderRadius: '980px',
+      fontSize: '12px',
+      fontWeight: '500',
+      cursor: 'pointer',
+      transform: isHovered ? 'translateY(-1px)' : 'translateY(0)',
+      boxShadow: isHovered ? '0 4px 12px rgba(0, 234, 175, 0.3)' : '0 2px 8px rgba(0, 0, 0, 0.08)',
+      transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
+      textAlign: 'center',
+      whiteSpace: 'nowrap',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+    }),
     megaMenu: (isOpen) => ({
       position: 'absolute',
       top: '48px',
@@ -673,239 +708,396 @@ const MegaMenuHeader = () => {
       textAlign: 'center',
       lineHeight: '1.4',
     },
+    modalOverlay: {
+      position: 'fixed',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      backgroundColor: 'rgba(0, 0, 0, 0.7)',
+      backdropFilter: 'blur(10px)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      zIndex: 2000,
+      opacity: subscribeModalOpen ? 1 : 0,
+      visibility: subscribeModalOpen ? 'visible' : 'hidden',
+      transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+    },
+    modalContent: {
+      backgroundColor: theme === 'light' ? '#F0F4F7' : '#121212',
+      padding: '2.5rem',
+      borderRadius: '24px',
+      width: '90%',
+      maxWidth: '500px',
+      border: `1px solid ${theme === 'light' ? 'rgba(0, 0, 0, 0.1)' : 'rgba(255, 255, 255, 0.1)'}`,
+      boxShadow: '0 20px 50px rgba(0, 0, 0, 0.3)',
+      transform: subscribeModalOpen ? 'scale(1) translateY(0)' : 'scale(0.95) translateY(20px)',
+      transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+      position: 'relative',
+    },
+    modalTitle: {
+      fontSize: '24px',
+      fontWeight: '600',
+      marginBottom: '1.5rem',
+      color: theme === 'light' ? '#1D1D1F' : '#F5F5F7',
+      textAlign: 'center',
+    },
+    subscribeForm: {
+      display: 'flex',
+      gap: '1rem',
+      flexDirection: isMobile ? 'column' : 'row',
+      marginBottom: '1rem',
+    },
+    consentContainer: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: '0.75rem',
+      marginTop: '1rem',
+      cursor: 'pointer',
+    },
+    checkbox: {
+      width: '18px',
+      height: '18px',
+      borderRadius: '4px',
+      accentColor: '#00eaaf',
+      cursor: 'pointer',
+    },
+    consentText: {
+      fontSize: '12px',
+      color: theme === 'light' ? '#6E6E73' : '#A1A1A6',
+      lineHeight: '1.4',
+    },
+    emailInput: {
+      flex: 1,
+      padding: '0.8rem 1.2rem',
+      borderRadius: '12px',
+      border: `1px solid ${theme === 'light' ? 'rgba(0, 0, 0, 0.1)' : 'rgba(255, 255, 255, 0.1)'}`,
+      backgroundColor: theme === 'light' ? '#ffffff' : 'rgba(255, 255, 255, 0.05)',
+      color: theme === 'light' ? '#1D1D1F' : '#F5F5F7',
+      fontSize: '14px',
+      outline: 'none',
+      transition: 'border-color 0.2s',
+    },
+    modalClose: {
+      position: 'absolute',
+      top: '1.2rem',
+      right: '1.2rem',
+      background: 'none',
+      border: 'none',
+      fontSize: '20px',
+      color: theme === 'light' ? '#6E6E73' : '#86868B',
+      cursor: 'pointer',
+      opacity: 0.7,
+      transition: 'opacity 0.2s',
+    },
   };
 
   return (
-    <header style={styles.header} ref={menuRef}>
-      <nav style={styles.nav}>
-        <a href="#home" style={styles.logo}>
-          <Logo size="medium" variant="default" />
-        </a>
-
-        <ul style={styles.menuContainer}>
-          {mainMenuItems.map((item, index) => (
-            <li 
-              key={item.id} 
-              style={styles.menuItem}
-              onMouseEnter={() => item.hasDropdown && handleMenuHover(item.id)}
-              onMouseLeave={handleMenuLeave}
-            >
-              <a
-                href={item.href || `#${item.id}`}
-                style={styles.menuLink(
-                  hoveredLink === index || activeMenu === item.id, 
-                  window.location.hash === `#${item.id}`,
-                  item.hasDropdown
-                )}
-                onMouseEnter={() => setHoveredLink(index)}
-                onMouseLeave={() => setHoveredLink(null)}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div style={styles.utilities}>
-          {!isMobile && (
-            <button
-              onClick={() => setSearchOpen(true)}
-              style={styles.toggleButton(hoveredButton === 'search')}
-              title="Search (⌘K)"
-              onMouseEnter={() => setHoveredButton('search')}
-              onMouseLeave={() => setHoveredButton(null)}
-            >
-              🔍
-            </button>
-          )}
-          <button
-            onClick={toggleLanguage}
-            style={styles.toggleButton(hoveredButton === 'lang')}
-            title="Toggle Language"
-            onMouseEnter={() => setHoveredButton('lang')}
-            onMouseLeave={() => setHoveredButton(null)}
-          >
-            {language === 'en' ? '🇩🇪' : '🇬🇧'}
-          </button>
-          <button
-            onClick={toggleTheme}
-            style={styles.toggleButton(hoveredButton === 'theme')}
-            title="Toggle Theme"
-            onMouseEnter={() => setHoveredButton('theme')}
-            onMouseLeave={() => setHoveredButton(null)}
-          >
-            {theme === 'light' ? '🌙' : '☀️'}
-          </button>
-          <button
-            style={styles.mobileMenuButton}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? '✕' : '☰'}
-          </button>
-        </div>
-      </nav>
-      
-      <GlobalSearch isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
-
-      {!isMobile && activeMenu && megaMenuContent[activeMenu] && (
-        <div 
-          style={styles.megaMenu(true)}
-          onMouseEnter={() => handleMenuHover(activeMenu)}
-          onMouseLeave={handleMenuLeave}
-        >
-          <div style={styles.megaMenuContent}>
-            {megaMenuContent[activeMenu].sections.map((section, idx) => (
-              <div key={idx} style={styles.megaMenuSection}>
-                <div style={styles.sectionTitle}>{section.title}</div>
-                <div style={styles.sectionLinks}>
-                  {section.links.map((link, linkIdx) => (
-                    <a
-                      key={linkIdx}
-                      href={link.href}
-                      style={styles.sectionLink(hoveredLink === `${activeMenu}-${idx}-${linkIdx}`)}
-                      onMouseEnter={() => setHoveredLink(`${activeMenu}-${idx}-${linkIdx}`)}
-                      onMouseLeave={() => setHoveredLink(null)}
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <div style={styles.mobileMenuOverlay} onClick={() => setMobileMenuOpen(false)} />
-      
-      <div style={styles.mobileMenu}>
-        <div style={styles.mobileMenuHeader_Top}>
-          <div style={styles.mobileMenuLogo}>
+    <>
+      <header style={styles.header} ref={menuRef}>
+        <nav style={styles.nav}>
+          <a href="#home" style={styles.logo}>
             <Logo size="medium" variant="default" />
-          </div>
-          <div style={styles.mobileMenuTopActions}>
-            <button
-              style={styles.mobileSearchButton}
-              onClick={(e) => {
-                e.stopPropagation();
-                setSearchOpen(true);
-              }}
-              title="Search"
-            >
-              🔍
-            </button>
+          </a>
+
+          <ul style={styles.menuContainer}>
+            {mainMenuItems.map((item, index) => (
+              <li 
+                key={item.id} 
+                style={styles.menuItem}
+                onMouseEnter={() => item.hasDropdown && handleMenuHover(item.id)}
+                onMouseLeave={handleMenuLeave}
+              >
+                <a
+                  href={item.href || `#${item.id}`}
+                  style={styles.menuLink(
+                    hoveredLink === index || activeMenu === item.id, 
+                    window.location.hash === `#${item.id}`,
+                    item.hasDropdown
+                  )}
+                  onMouseEnter={() => setHoveredLink(index)}
+                  onMouseLeave={() => setHoveredLink(null)}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div style={styles.utilities}>
+            {!isMobile && (
+              <button
+                style={styles.subscribeButton(hoveredButton === 'subscribe')}
+                onMouseEnter={() => setHoveredButton('subscribe')}
+                onMouseLeave={() => setHoveredButton(null)}
+                onClick={() => setSubscribeModalOpen(true)}
+              >
+                {t('nav.subscribe')}
+              </button>
+            )}
+            {!isMobile && (
+              <button
+                onClick={() => setSearchOpen(true)}
+                style={styles.toggleButton(hoveredButton === 'search')}
+                title="Search (⌘K)"
+                onMouseEnter={() => setHoveredButton('search')}
+                onMouseLeave={() => setHoveredButton(null)}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </button>
+            )}
             <button
               onClick={toggleLanguage}
-              style={styles.toggleButton(hoveredButton === 'lang-mobile')}
+              style={styles.toggleButton(hoveredButton === 'lang')}
               title="Toggle Language"
-              onMouseEnter={() => setHoveredButton('lang-mobile')}
+              onMouseEnter={() => setHoveredButton('lang')}
               onMouseLeave={() => setHoveredButton(null)}
             >
-              {language === 'en' ? '🇩🇪' : '🇬🇧'}
+              {language === 'en' ? 'DE' : 'EN'}
             </button>
             <button
               onClick={toggleTheme}
-              style={styles.toggleButton(hoveredButton === 'theme-mobile')}
+              style={styles.toggleButton(hoveredButton === 'theme')}
               title="Toggle Theme"
-              onMouseEnter={() => setHoveredButton('theme-mobile')}
+              onMouseEnter={() => setHoveredButton('theme')}
               onMouseLeave={() => setHoveredButton(null)}
             >
               {theme === 'light' ? '🌙' : '☀️'}
             </button>
             <button
-              style={styles.mobileCloseButton}
-              onClick={() => setMobileMenuOpen(false)}
-              title="Close Menu"
+              style={styles.mobileMenuButton}
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
-              ✕
+              {mobileMenuOpen ? '✕' : '☰'}
             </button>
           </div>
-        </div>
+        </nav>
+        
+        <GlobalSearch isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
 
-        <div style={styles.mobileMenuContent}>
-          {mainMenuItems.map((item) => (
-            <div key={item.id} style={styles.mobileMenuItem}>
-              {item.hasDropdown ? (
-                <>
-                  <div style={styles.mobileMenuRow}>
-                    <a
-                      href={`#${item.id}`}
-                      style={styles.mobileMenuTitleLink(hoveredMobileItem === item.id)}
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        setActiveMenu(null);
-                        setHoveredMobileItem(null);
-                      }}
-                      onTouchStart={() => setHoveredMobileItem(item.id)}
-                      onTouchEnd={() => setHoveredMobileItem(null)}
-                      onMouseEnter={() => setHoveredMobileItem(item.id)}
-                      onMouseLeave={() => setHoveredMobileItem(null)}
-                    >
-                      {item.label}
-                    </a>
-                    <button
-                      style={styles.mobileMenuIconButton(activeMenu === item.id)}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleMenuClick(item.id);
-                      }}
-                      aria-label={`Toggle ${item.label} submenu`}
-                      aria-expanded={activeMenu === item.id}
-                    >
-                      <span style={styles.mobileMenuIcon(activeMenu === item.id)}>
-                        {activeMenu === item.id ? '−' : '+'}
-                      </span>
-                    </button>
-                  </div>
-                  <div style={styles.mobileSubMenu(activeMenu === item.id)}>
-                    {megaMenuContent[item.id]?.sections.map((section, idx) => (
-                      <div key={idx} style={styles.mobileSubSection}>
-                        <div style={styles.mobileSubSectionTitle}>{section.title}</div>
-                        {section.links.map((link, linkIdx) => (
-                          <a
-                            key={linkIdx}
-                            href={link.href}
-                            style={styles.mobileSubLink}
-                            onClick={() => {
-                              setMobileMenuOpen(false);
-                              setActiveMenu(null);
-                            }}
-                            onMouseEnter={(e) => e.target.style.color = '#00eaaf'}
-                            onMouseLeave={(e) => e.target.style.color = theme === 'light' ? '#1D1D1F' : '#F5F5F7'}
-                          >
-                            {link.label}
-                          </a>
-                        ))}
-                      </div>
+        {!isMobile && activeMenu && megaMenuContent[activeMenu] && (
+          <div 
+            style={styles.megaMenu(true)}
+            onMouseEnter={() => handleMenuHover(activeMenu)}
+            onMouseLeave={handleMenuLeave}
+          >
+            <div style={styles.megaMenuContent}>
+              {megaMenuContent[activeMenu].sections.map((section, idx) => (
+                <div key={idx} style={styles.megaMenuSection}>
+                  <div style={styles.sectionTitle}>{section.title}</div>
+                  <div style={styles.sectionLinks}>
+                    {section.links.map((link, linkIdx) => (
+                      <a
+                        key={linkIdx}
+                        href={link.href}
+                        style={styles.sectionLink(hoveredLink === `${activeMenu}-${idx}-${linkIdx}`)}
+                        onMouseEnter={() => setHoveredLink(`${activeMenu}-${idx}-${linkIdx}`)}
+                        onMouseLeave={() => setHoveredLink(null)}
+                      >
+                        {link.label}
+                      </a>
                     ))}
                   </div>
-                </>
-              ) : (
-                <a
-                  href={item.href || `#${item.id}`}
-                  style={styles.mobileMenuHeader(false)}
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setActiveMenu(null);
-                  }}
-                >
-                  {item.label}
-                </a>
-              )}
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
+        )}
 
-        <div style={styles.mobileMenuFooter}>
-          <div style={styles.mobileFooterText}>
-            © 2024 Zero-Carbon Platform
+        <div style={styles.mobileMenuOverlay} onClick={() => setMobileMenuOpen(false)} />
+        
+        <div style={styles.mobileMenu}>
+          <div style={styles.mobileMenuHeader_Top}>
+            <div style={styles.mobileMenuLogo}>
+              <Logo size="medium" variant="default" />
+            </div>
+            <div style={styles.mobileMenuTopActions}>
+              <button
+                style={styles.mobileSearchButton}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSearchOpen(true);
+                }}
+                title="Search"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </button>
+              <button
+                onClick={toggleLanguage}
+                style={styles.toggleButton(hoveredButton === 'lang-mobile')}
+                title="Toggle Language"
+                onMouseEnter={() => setHoveredButton('lang-mobile')}
+                onMouseLeave={() => setHoveredButton(null)}
+              >
+                {language === 'en' ? 'DE' : 'EN'}
+              </button>
+              <button
+                onClick={toggleTheme}
+                style={styles.toggleButton(hoveredButton === 'theme-mobile')}
+                title="Toggle Theme"
+                onMouseEnter={() => setHoveredButton('theme-mobile')}
+                onMouseLeave={() => setHoveredButton(null)}
+              >
+                {theme === 'light' ? '🌙' : '☀️'}
+              </button>
+              <button
+                style={styles.mobileCloseButton}
+                onClick={() => setMobileMenuOpen(false)}
+                title="Close Menu"
+              >
+                ✕
+              </button>
+            </div>
           </div>
-          <div style={styles.mobileFooterText}>
-            {language === 'de' ? 'Nachhaltige Video-Streaming-Plattform' : 'Sustainable Video Streaming Platform'}
+
+          <div style={styles.mobileMenuContent}>
+            {mainMenuItems.map((item) => (
+              <div key={item.id} style={styles.mobileMenuItem}>
+                {item.hasDropdown ? (
+                  <>
+                    <div style={styles.mobileMenuRow}>
+                      <a
+                        href={`#${item.id}`}
+                        style={styles.mobileMenuTitleLink(hoveredMobileItem === item.id)}
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          setActiveMenu(null);
+                          setHoveredMobileItem(null);
+                        }}
+                        onTouchStart={() => setHoveredMobileItem(item.id)}
+                        onTouchEnd={() => setHoveredMobileItem(null)}
+                        onMouseEnter={() => setHoveredMobileItem(item.id)}
+                        onMouseLeave={() => setHoveredMobileItem(null)}
+                      >
+                        {item.label}
+                      </a>
+                      <button
+                        style={styles.mobileMenuIconButton(activeMenu === item.id)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleMenuClick(item.id);
+                        }}
+                        aria-label={`Toggle ${item.label} submenu`}
+                        aria-expanded={activeMenu === item.id}
+                      >
+                        <span style={styles.mobileMenuIcon(activeMenu === item.id)}>
+                          {activeMenu === item.id ? '−' : '+'}
+                        </span>
+                      </button>
+                    </div>
+                    <div style={styles.mobileSubMenu(activeMenu === item.id)}>
+                      {megaMenuContent[item.id]?.sections.map((section, idx) => (
+                        <div key={idx} style={styles.mobileSubSection}>
+                          <div style={styles.mobileSubSectionTitle}>{section.title}</div>
+                          {section.links.map((link, linkIdx) => (
+                            <a
+                              key={linkIdx}
+                              href={link.href}
+                              style={styles.mobileSubLink}
+                              onClick={() => {
+                                setMobileMenuOpen(false);
+                                setActiveMenu(null);
+                              }}
+                              onMouseEnter={(e) => e.target.style.color = '#00eaaf'}
+                              onMouseLeave={(e) => e.target.style.color = theme === 'light' ? '#1D1D1F' : '#F5F5F7'}
+                            >
+                              {link.label}
+                            </a>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <a
+                    href={item.href || `#${item.id}`}
+                    style={styles.mobileMenuHeader(false)}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setActiveMenu(null);
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                )}
+              </div>
+            ))}
+            <div style={{ padding: '1.25rem' }}>
+              <button
+                style={{
+                  ...styles.subscribeButton(hoveredButton === 'subscribe-mobile'),
+                  width: '100%',
+                  padding: '0.8rem 1.25rem',
+                  fontSize: '16px',
+                }}
+                onMouseEnter={() => setHoveredButton('subscribe-mobile')}
+                onMouseLeave={() => setHoveredButton(null)}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setSubscribeModalOpen(true);
+                }}
+              >
+                {t('nav.subscribe')}
+              </button>
+            </div>
           </div>
+
+          <div style={styles.mobileMenuFooter}>
+            <div style={styles.mobileFooterText}>
+              © 2024 Zero-Carbon Platform
+            </div>
+            <div style={styles.mobileFooterText}>
+              {language === 'de' ? 'Nachhaltige Video-Streaming-Plattform' : 'Sustainable Video Streaming Platform'}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div style={styles.modalOverlay} onClick={() => setSubscribeModalOpen(false)}>
+        <div style={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+          <button style={styles.modalClose} onClick={() => setSubscribeModalOpen(false)}>✕</button>
+          <h3 style={styles.modalTitle}>{t('nav.subscribe')}</h3>
+          <form style={styles.subscribeForm} onSubmit={handleSubscribeSubmit}>
+            <input 
+              type="email" 
+              placeholder={t('nav.emailPlaceholder')} 
+              style={styles.emailInput} 
+              required 
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoFocus
+            />
+            <button 
+              type="submit" 
+              style={styles.subscribeButton(hoveredButton === 'modal-submit')}
+              onMouseEnter={() => setHoveredButton('modal-submit')}
+              onMouseLeave={() => setHoveredButton(null)}
+            >
+              {t('nav.submit')}
+            </button>
+          </form>
+          <label style={styles.consentContainer}>
+            <input 
+              type="checkbox" 
+              style={styles.checkbox} 
+              checked={consent}
+              onChange={(e) => setConsent(e.target.checked)}
+            />
+            <span style={styles.consentText}>
+              {t('nav.newsletterConsent')}
+            </span>
+          </label>
         </div>
       </div>
-    </header>
+    </>
   );
 };
 
