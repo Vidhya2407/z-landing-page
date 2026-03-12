@@ -15,6 +15,8 @@ const FloatingHelpButton = () => {
     contact: language === 'de' ? 'Kontakt' : 'Contact',
     chat: language === 'de' ? 'Live Chat' : 'Live Chat',
     docs: language === 'de' ? 'Dokumentation' : 'Documentation',
+    ecoAssistant: language === 'de' ? 'Eco Assistant' : 'Eco assistant',
+    close: 'Close',
   };
 
   const styles = {
@@ -61,9 +63,10 @@ const FloatingHelpButton = () => {
       whiteSpace: 'nowrap',
     }),
     button: {
-      width: '56px',
+      minWidth: '56px',
       height: '56px',
-      borderRadius: '50%',
+      padding: '0 1.1rem',
+      borderRadius: '999px',
       background: isHovered 
         ? 'linear-gradient(135deg, #00eaaf 0%, #00c49a 100%)'
         : 'linear-gradient(135deg, #00c49a 0%, #00846c 100%)',
@@ -72,12 +75,15 @@ const FloatingHelpButton = () => {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      fontSize: '24px',
+      gap: '0.35rem',
+      fontSize: '15px',
+      fontWeight: '600',
+      whiteSpace: 'nowrap',
       cursor: 'pointer',
       boxShadow: isHovered
         ? '0 8px 24px rgba(0, 234, 175, 0.4), 0 0 0 4px rgba(0, 234, 175, 0.1)'
         : '0 4px 16px rgba(0, 132, 108, 0.3)',
-      transform: isHovered || isExpanded ? 'scale(1.05) rotate(90deg)' : 'scale(1) rotate(0deg)',
+      transform: isHovered || isExpanded ? 'scale(1.05)' : 'scale(1)',
       transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
       WebkitTapHighlightColor: 'transparent',
     },
@@ -177,7 +183,7 @@ const FloatingHelpButton = () => {
           aria-label={text.help}
           title={text.help}
         >
-          {isExpanded ? '✕' : '?'}
+          {isExpanded ? text.close : text.ecoAssistant}
           {!isExpanded && <span style={styles.badge}>3</span>}
         </button>
       </div>

@@ -1081,6 +1081,15 @@ const OurClients = () => {
       borderRadius: '10px',
       backgroundColor: '#FFFFFF',
       maxWidth: '100%',
+      height: '100%',
+      boxSizing: 'border-box',
+    },
+    logoInner: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      maxWidth: '100%',
+      height: '100%',
     },
     logo: {
       height: '100%',
@@ -1122,7 +1131,7 @@ const OurClients = () => {
                 }}
               >
                 <div style={styles.logoWrap}>
-                  <div style={theme === 'dark' && client.needsDarkModeBadge ? styles.logoBadge : undefined}>
+                  <div style={theme === 'dark' && client.needsDarkModeBadge ? styles.logoBadge : styles.logoInner}>
                     <img src={client.logo} alt={`${t(client.nameKey)} logo`} style={styles.logo} loading="lazy" />
                   </div>
                 </div>
@@ -1147,7 +1156,7 @@ const OurClients = () => {
                 }}
               >
                 <div style={styles.logoWrap}>
-                  <div style={theme === 'dark' && client.needsDarkModeBadge ? styles.logoBadge : undefined}>
+                  <div style={theme === 'dark' && client.needsDarkModeBadge ? styles.logoBadge : styles.logoInner}>
                     <img src={client.logo} alt={`${t(client.nameKey)} logo`} style={styles.logo} loading="lazy" />
                   </div>
                 </div>
