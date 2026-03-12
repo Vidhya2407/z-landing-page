@@ -6,6 +6,83 @@ import { useTheme } from './context/ThemeContext.jsx';
 import { getTranslation } from './translations/translations.js';
 import apiClient from './utils/apiClient.js';
 
+const contactPageContent = {
+  en: {
+    officesTitle: 'Contact Offices',
+    offices: [
+      {
+        city: 'Essen',
+        country: 'Germany',
+        address: 'Schacht Neu-Cöln 26, 45355 Essen, Germany',
+        phone: '+49 (0)176 47106180',
+        email: 'contact@zero-carbon.de',
+        hours: 'Mon-Fri: 9:00-18:00 CET',
+      },
+      {
+        city: 'Hyderabad',
+        country: 'India',
+        address: '# 5, near AK Residency, Prashanth Nagar, Hyderabad, Telangana 500070',
+        phone: '+918500120084',
+        email: 'zerocarbon.de@gmail.com',
+        hours: 'Mon-Fri: 9:00-18:00 IST',
+      },
+    ],
+    formLabels: {
+      name: 'Your Name',
+      email: 'Email Address',
+      subject: 'Subject',
+      message: 'Message',
+    },
+    formTitle: 'Send us a message',
+    placeholders: {
+      name: 'John Doe',
+      email: 'john@example.com',
+      subject: 'How can we help you?',
+      message: 'Tell us more about your inquiry...',
+    },
+    submitButton: 'Send Message',
+    ctaTitle: 'Contact Us',
+    ctaText: 'support@zero-carbon.de',
+  },
+  de: {
+    officesTitle: 'Kontaktbüros',
+    offices: [
+      {
+        city: 'Essen',
+        country: 'Deutschland',
+        address: 'Schacht Neu-Cöln 26, 45355 Essen, Germany',
+        phone: '+49 (0)176 47106180',
+        email: 'contact@zero-carbon.de',
+        hours: 'Mo-Fr: 9:00-18:00 CET',
+      },
+      {
+        city: 'Hyderabad',
+        country: 'Indien',
+        address: '# 5, near AK Residency, Prashanth Nagar, Hyderabad, Telangana 500070',
+        phone: '+918500120084',
+        email: 'zerocarbon.de@gmail.com',
+        hours: 'Mon-Fri: 9:00-18:00 IST',
+      },
+    ],
+    formLabels: {
+      name: 'Ihr Name',
+      email: 'E-Mail-Adresse',
+      subject: 'Betreff',
+      message: 'Nachricht',
+    },
+    formTitle: 'Senden Sie uns eine Nachricht',
+    placeholders: {
+      name: 'Max Mustermann',
+      email: 'max@beispiel.de',
+      subject: 'Wie können wir Ihnen helfen?',
+      message: 'Sagen Sie uns, wie wir helfen können...',
+    },
+    submitButton: 'Nachricht Senden',
+    ctaTitle: 'Kontaktieren Sie uns',
+    ctaText: 'support@zero-carbon.de',
+  },
+};
+
 const useScrollAnimation = () => {
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef(null);
@@ -81,6 +158,7 @@ const Hero = () => {
   } catch (e) {}
 
   const t = (key) => getTranslation(language, key);
+  const pageContent = contactPageContent[language] || contactPageContent.en;
   
   const headline = t('contact.heroTitle');
   const subheadline = t('contact.heroSubtitle');
@@ -181,6 +259,7 @@ const ContactInfo = () => {
   } catch (e) {}
 
   const t = (key) => getTranslation(language, key);
+  const pageContent = contactPageContent[language] || contactPageContent.en;
 
   const styles = {
     section: {
@@ -271,33 +350,8 @@ const OfficeLocations = () => {
   } catch (e) {}
 
   const t = (key) => getTranslation(language, key);
-
-  const offices = [
-    {
-      city: t('contact.office1City'),
-      country: t('contact.office1Country'),
-      address: t('contact.office1Address'),
-      phone: t('contact.office1Phone'),
-      email: t('contact.office1Email'),
-      hours: t('contact.office1Hours'),
-    },
-    {
-      city: t('contact.office2City'),
-      country: t('contact.office2Country'),
-      address: t('contact.office2Address'),
-      phone: t('contact.office2Phone'),
-      email: t('contact.office2Email'),
-      hours: t('contact.office2Hours'),
-    },
-    {
-      city: t('contact.office3City'),
-      country: t('contact.office3Country'),
-      address: t('contact.office3Address'),
-      phone: t('contact.office3Phone'),
-      email: t('contact.office3Email'),
-      hours: t('contact.office3Hours'),
-    },
-  ];
+  const pageContent = contactPageContent[language] || contactPageContent.en;
+  const offices = pageContent.offices;
 
   const styles = {
     section: {
@@ -322,7 +376,7 @@ const OfficeLocations = () => {
     },
     grid: {
       display: 'grid',
-      gridTemplateColumns: isMobile ? '1fr' : isTablet ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)',
+      gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
       gap: '2rem',
     },
     officeCard: {
@@ -353,7 +407,7 @@ const OfficeLocations = () => {
   return (
     <section ref={ref} style={styles.section}>
       <div style={styles.container}>
-        <h2 style={styles.title}>{t('contact.officesTitle')}</h2>
+        <h2 style={styles.title}>{pageContent.officesTitle}</h2>
         <div style={styles.grid}>
           {offices.map((office, index) => (
             <div
@@ -368,9 +422,9 @@ const OfficeLocations = () => {
               <div style={styles.city}>{office.city}</div>
               <div style={styles.country}>{office.country}</div>
               <div style={styles.detail}>{office.address}</div>
-              <div style={styles.detail}>{office.phone}</div>
-              <div style={styles.detail}>{office.email}</div>
-              <div style={styles.detail}>{office.hours}</div>
+              {office.phone ? <div style={styles.detail}>{office.phone}</div> : null}
+              {office.email ? <div style={styles.detail}>{office.email}</div> : null}
+              {office.hours ? <div style={styles.detail}>{office.hours}</div> : null}
             </div>
           ))}
         </div>
@@ -405,34 +459,35 @@ const ContactForm = () => {
     console.log(`[Translation] ${key} -> ${translation}`);
     return translation;
   };
+  const pageContent = contactPageContent[language] || contactPageContent.en;
 
   const fields = [
     {
       name: 'name',
-      label: t('contact.placeholderName'),
+      label: pageContent.formLabels.name,
       type: 'text',
-      placeholder: t('contact.placeholderName'),
+      placeholder: pageContent.placeholders.name,
       required: true
     },
     {
       name: 'email',
-      label: t('contact.placeholderEmail'),
+      label: pageContent.formLabels.email,
       type: 'email',
-      placeholder: t('contact.placeholderEmail'),
+      placeholder: pageContent.placeholders.email,
       required: true
     },
     {
       name: 'subject',
-      label: t('contact.placeholderSubject'),
+      label: pageContent.formLabels.subject,
       type: 'text',
-      placeholder: t('contact.placeholderSubject'),
+      placeholder: pageContent.placeholders.subject,
       required: true
     },
     {
       name: 'message',
-      label: t('contact.placeholderMessage'),
+      label: pageContent.formLabels.message,
       type: 'textarea',
-      placeholder: t('contact.placeholderMessage'),
+      placeholder: pageContent.placeholders.message,
       required: true
     }
   ];
@@ -500,12 +555,12 @@ const ContactForm = () => {
   return (
     <section ref={ref} style={styles.section}>
       <div style={styles.container}>
-        <h2 style={styles.title}>{t('contact.contactFormTitle')}</h2>
+        <h2 style={styles.title}>{pageContent.formTitle}</h2>
         <SecureForm
           fields={fields}
           validationRules={validationRules}
           onSubmit={handleSubmit}
-          submitButtonText={t('contact.submitButton')}
+          submitButtonText={pageContent.submitButton}
           theme={theme}
           isMobile={isMobile}
         />
@@ -536,6 +591,7 @@ const FinalCTA = () => {
   } catch (e) {}
 
   const t = (key) => getTranslation(language, key);
+  const pageContent = contactPageContent[language] || contactPageContent.en;
 
   const styles = {
     section: {
@@ -565,8 +621,8 @@ const FinalCTA = () => {
 
   return (
     <section ref={ref} style={styles.section}>
-      <h2 style={styles.title}>{t('contact.ctaHelpTitle')}</h2>
-      <p style={styles.description}>{t('contact.ctaHelpDesc')}</p>
+      <h2 style={styles.title}>{pageContent.ctaTitle}</h2>
+      <p style={styles.description}>{pageContent.ctaText}</p>
     </section>
   );
 };

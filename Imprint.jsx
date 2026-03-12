@@ -16,9 +16,10 @@ const Imprint = () => {
         name: 'Zero-Carbon UG (haftungsbeschränkt)',
         address: 'Schacht Neu-Cöln 26',
         city: '45355 Essen, Germany',
-        registration: 'Commercial Register: [Registration Number]',
-        court: 'Registration Court: [Court Name]',
-        vat: 'VAT ID: [Tax ID Number]',
+        registration: 'Commercial Register: HRB 30688 - Amtsgericht Essen',
+        court: 'Registration Court: Essen court',
+        vat: 'VAT ID: DE328143419',
+        taxId: 'Tax ID: 112/5011/3457',
       },
       formerLocations: {
         title: 'Former Office Locations (No Longer Active)',
@@ -27,7 +28,7 @@ const Imprint = () => {
       },
       representative: {
         title: 'Authorized Representative',
-        name: 'Managing Director: [Name]',
+        name: 'Managing Director: Rajeshwar Bachu',
       },
       contact: {
         title: 'Contact Information',
@@ -77,9 +78,10 @@ const Imprint = () => {
         name: 'Zero-Carbon UG (haftungsbeschränkt)',
         address: 'Schacht Neu-Cöln 26',
         city: '45355 Essen, Deutschland',
-        registration: 'Handelsregister: [Registernummer]',
-        court: 'Registergericht: [Gerichtsname]',
-        vat: 'Umsatzsteuer-ID: [Steuernummer]',
+        registration: 'Handelsregister: HRB 30688 - Amtsgericht Essen',
+        court: 'Registergericht: Amtsgericht Essen',
+        vat: 'Umsatzsteuer-ID: DE328143419',
+        taxId: 'Steuernummer: 112/5011/3457',
       },
       formerLocations: {
         title: 'Ehemalige Bürostandorte (Nicht Mehr Aktiv)',
@@ -260,6 +262,7 @@ const Imprint = () => {
           <p style={styles.info}>{t.company.registration}</p>
           <p style={styles.info}>{t.company.court}</p>
           <p style={styles.info}>{t.company.vat}</p>
+          <p style={styles.info}>{t.company.taxId}</p>
         </section>
 
         <section style={styles.section}>

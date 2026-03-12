@@ -3,6 +3,23 @@ import AppleFooter from './components/AppleFooter.jsx';
 import { useLanguage } from './context/LanguageContext.jsx';
 import { useTheme } from './context/ThemeContext.jsx';
 import { getTranslation } from './translations/translations.js';
+import hacks42Logo from './LOGOS/42hacks logo.webp';
+import bridgeForBillionsLogo from './LOGOS/bridge_for_billions.png';
+import climateKicLogo from './LOGOS/climate_KIC.png';
+import euTechChamberLogo from './LOGOS/European-tech-chamber-logo_0.png';
+import fraunhoferLogo from './LOGOS/fraunhofer-vector-logo.png';
+import greeningOfStreamingLogo from './LOGOS/Greening_of_Streaming.png';
+import greentechAllianceLogo from './LOGOS/greentech-alliance-jobs_1666260313_cover.png';
+import highviewPowerLogo from './LOGOS/Highview_Power_Trans.png';
+import involvLogo from './LOGOS/Involv.jpg';
+import leadersForClimateActionLogo from './LOGOS/leaders_for_climate_action.webp';
+import lindeLogo from './LOGOS/Linde_plc_logo.png';
+import timeForThePlanetLogo from './LOGOS/Logo-time-planet-b6f6724079b63c886d5fd14e3850482d54707f81f3cabe25e7eae48caf0c5cac_(1).png';
+import projectTogetherLogo from './LOGOS/Logo_ProjectTogether_quadratisch-Profilbild_blau-weiss.png';
+import villageCapitalLogo from './LOGOS/Village-Capital-Logo.png';
+import weDontHaveTimeLogo from './LOGOS/we_dont_have_time.png';
+import yaraLogo from './LOGOS/Yara_International_(emblem).png';
+
 
 const useScrollAnimation = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -57,6 +74,7 @@ const Home = () => {
       <ImpactVisualization />
       <Trust />
       <FinalCTA />
+      <OurClients />
       <AppleFooter />
     </div>
   );
@@ -484,7 +502,7 @@ const FeatureStorytelling = () => {
       display: 'grid',
       gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
       gap: isMobile ? '3rem' : isTablet ? '4rem' : '6rem',
-      alignItems: 'center',
+      alignItems: 'start',
       marginBottom: isMobile ? '4rem' : isTablet ? '5rem' : '6rem',
       opacity: isVisible ? 1 : 0,
       transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
@@ -551,7 +569,7 @@ const FeatureStorytelling = () => {
           </div>
         </div>
 
-        <div style={styles.feature}>
+        <div style={{ ...styles.feature, marginBottom: 0 }}>
           <div style={styles.content}>
             <h2 style={styles.title}>{t('home.value4Title')}</h2>
             <p style={styles.description}>
@@ -884,4 +902,265 @@ const FinalCTA = () => {
   );
 };
 
+const OurClients = () => {
+  const { language } = useLanguage();
+  const [ref, isVisible] = useScrollAnimation();
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const [isTablet, setIsTablet] = useState(window.innerWidth > 768 && window.innerWidth <= 1024);
+  let theme = 'light';
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+      setIsTablet(window.innerWidth > 768 && window.innerWidth <= 1024);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  try {
+    const themeContext = useTheme();
+    theme = themeContext.theme;
+  } catch (e) {}
+
+  const t = (key) => getTranslation(language, key);
+
+  const strategicPartners = [
+    {
+      nameKey: 'home.clientsLindeName',
+      logo: lindeLogo,
+      descriptionKey: 'home.clientsLindeDesc',
+    },
+    {
+      nameKey: 'home.clientsHighviewPowerName',
+      logo: highviewPowerLogo,
+      descriptionKey: 'home.clientsHighviewPowerDesc',
+    },
+    {
+      nameKey: 'home.clientsYaraName',
+      logo: yaraLogo,
+      descriptionKey: 'home.clientsYaraDesc',
+    },
+    {
+      nameKey: 'home.clientsFraunhoferName',
+      logo: fraunhoferLogo,
+      descriptionKey: 'home.clientsFraunhoferDesc',
+    },
+    {
+      nameKey: 'home.clientsGreeningOfStreamingName',
+      logo: greeningOfStreamingLogo,
+      descriptionKey: 'home.clientsGreeningOfStreamingDesc',
+    },
+  ];
+
+  const clients = [
+    {
+      nameKey: 'home.clients42HacksName',
+      logo: hacks42Logo,
+      descriptionKey: 'home.clients42HacksDesc',
+    },
+    {
+      nameKey: 'home.clientsLeadersForClimateActionName',
+      logo: leadersForClimateActionLogo,
+      needsDarkModeBadge: true,
+      descriptionKey: 'home.clientsLeadersForClimateActionDesc',
+    },
+    {
+      nameKey: 'home.clientsEuTechChamberName',
+      logo: euTechChamberLogo,
+      descriptionKey: 'home.clientsEuTechChamberDesc',
+    },
+    {
+      nameKey: 'home.clientsGreentechAllianceName',
+      logo: greentechAllianceLogo,
+      needsDarkModeBadge: true,
+      descriptionKey: 'home.clientsGreentechAllianceDesc',
+    },
+    {
+      nameKey: 'home.clientsWeDontHaveTimeName',
+      logo: weDontHaveTimeLogo,
+      descriptionKey: 'home.clientsWeDontHaveTimeDesc',
+    },
+    {
+      nameKey: 'home.clientsProjectTogetherName',
+      logo: projectTogetherLogo,
+      descriptionKey: 'home.clientsProjectTogetherDesc',
+    },
+    {
+      nameKey: 'home.clientsTimeForThePlanetName',
+      logo: timeForThePlanetLogo,
+      descriptionKey: 'home.clientsTimeForThePlanetDesc',
+    },
+    {
+      nameKey: 'home.clientsClimateKicEuName',
+      logo: climateKicLogo,
+      descriptionKey: 'home.clientsClimateKicEuDesc',
+    },
+    {
+      nameKey: 'home.clientsBridgeForBillionsName',
+      logo: bridgeForBillionsLogo,
+      descriptionKey: 'home.clientsBridgeForBillionsDesc',
+    },
+    {
+      nameKey: 'home.clientsInvolvName',
+      logo: involvLogo,
+      descriptionKey: 'home.clientsInvolvDesc',
+    },
+    {
+      nameKey: 'home.clientsVillageCapitalName',
+      logo: villageCapitalLogo,
+      descriptionKey: 'home.clientsVillageCapitalDesc',
+    },
+  ];
+
+  const styles = {
+    section: {
+      padding: isMobile ? '4rem 1rem' : isTablet ? '5rem 1.5rem' : '6rem 2rem',
+      backgroundColor: theme === 'light' ? '#F5F7FA' : '#0B0B0C',
+      transition: 'background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
+    },
+    container: {
+      maxWidth: '1200px',
+      margin: '0 auto',
+    },
+    title: {
+      fontSize: isMobile ? '32px' : isTablet ? '40px' : '48px',
+      fontWeight: '600',
+      textAlign: isMobile ? 'left' : 'center',
+      color: theme === 'light' ? '#1D1D1F' : '#F5F5F7',
+      marginBottom: '0.75rem',
+      opacity: isVisible ? 1 : 0,
+      transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+      transition: 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)',
+    },
+    subtitle: {
+      textAlign: isMobile ? 'left' : 'center',
+      fontSize: isMobile ? '16px' : '18px',
+      lineHeight: '1.5',
+      color: theme === 'light' ? '#6E6E73' : '#A1A1A6',
+      marginBottom: isMobile ? '2rem' : '3rem',
+      opacity: isVisible ? 1 : 0,
+      transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+      transition: 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.1s',
+    },
+    group: {
+      marginTop: isMobile ? '2.5rem' : '3rem',
+    },
+    grid: {
+      display: 'grid',
+      gridTemplateColumns: isMobile ? '1fr' : isTablet ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))',
+      gap: '1.25rem',
+    },
+    card: {
+      backgroundColor: theme === 'light' ? '#FFFFFF' : '#151518',
+      border: `1px solid ${theme === 'light' ? '#E7E7ED' : '#2C2C30'}`,
+      borderRadius: '18px',
+      padding: '1.25rem',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '1rem',
+      minHeight: '250px',
+      boxShadow: theme === 'light' ? '0 10px 25px rgba(0, 0, 0, 0.06)' : 'none',
+    },
+    logoWrap: {
+      width: '100%',
+      height: '88px',
+      borderRadius: '12px',
+      backgroundColor: theme === 'light' ? '#F7F8FA' : '#1B1B1F',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: '0.75rem',
+      boxSizing: 'border-box',
+    },
+    logoBadge: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: '0.5rem 0.85rem',
+      borderRadius: '10px',
+      backgroundColor: '#FFFFFF',
+      maxWidth: '100%',
+    },
+    logo: {
+      height: '100%',
+      maxHeight: '64px',
+      maxWidth: '220px',
+      width: 'auto',
+      objectFit: 'contain',
+    },
+    name: {
+      fontSize: '22px',
+      fontWeight: '600',
+      color: theme === 'light' ? '#1D1D1F' : '#F5F5F7',
+      margin: 0,
+      lineHeight: 1.25,
+    },
+    description: {
+      margin: 0,
+      color: theme === 'light' ? '#424245' : '#C9C9CD',
+      fontSize: '15px',
+      lineHeight: '1.5',
+    },
+  };
+
+  return (
+    <section ref={ref} style={styles.section}>
+      <div style={styles.container}>
+        <div style={styles.group}>
+          <h2 style={styles.title}>{t('home.strategicPartnersTitle')}</h2>
+          <p style={styles.subtitle}>{t('home.strategicPartnersSubtitle')}</p>
+          <div style={styles.grid}>
+            {strategicPartners.map((client, index) => (
+              <article
+                key={client.nameKey}
+                style={{
+                  ...styles.card,
+                  opacity: isVisible ? 1 : 0,
+                  transform: isVisible ? 'translateY(0)' : 'translateY(24px)',
+                  transition: `all 0.7s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.06}s`,
+                }}
+              >
+                <div style={styles.logoWrap}>
+                  <div style={theme === 'dark' && client.needsDarkModeBadge ? styles.logoBadge : undefined}>
+                    <img src={client.logo} alt={`${t(client.nameKey)} logo`} style={styles.logo} loading="lazy" />
+                  </div>
+                </div>
+                <h3 style={styles.name}>{t(client.nameKey)}</h3>
+                <p style={styles.description}>{t(client.descriptionKey)}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div style={styles.group}>
+          <h2 style={styles.title}>{t('home.clientsTitle')}</h2>
+          <p style={styles.subtitle}>{t('home.clientsSubtitle')}</p>
+          <div style={styles.grid}>
+            {clients.map((client, index) => (
+              <article
+                key={client.nameKey}
+                style={{
+                  ...styles.card,
+                  opacity: isVisible ? 1 : 0,
+                  transform: isVisible ? 'translateY(0)' : 'translateY(24px)',
+                  transition: `all 0.7s cubic-bezier(0.4, 0, 0.2, 1) ${(index + strategicPartners.length) * 0.06}s`,
+                }}
+              >
+                <div style={styles.logoWrap}>
+                  <div style={theme === 'dark' && client.needsDarkModeBadge ? styles.logoBadge : undefined}>
+                    <img src={client.logo} alt={`${t(client.nameKey)} logo`} style={styles.logo} loading="lazy" />
+                  </div>
+                </div>
+                <h3 style={styles.name}>{t(client.nameKey)}</h3>
+                <p style={styles.description}>{t(client.descriptionKey)}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 export default Home;
+

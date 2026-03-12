@@ -12,7 +12,7 @@ const GDPRCompliance = () => {
     en: {
       title: 'GDPR Compliance',
       subtitle: 'Our Commitment to Data Protection & Privacy',
-      lastUpdated: 'Last Updated: February 2024',
+      lastUpdated: 'Last Updated: March 2026',
       
       tabs: {
         overview: 'Overview',
@@ -358,7 +358,7 @@ const GDPRCompliance = () => {
     de: {
       title: 'DSGVO-Konformität',
       subtitle: 'Unser Engagement für Datenschutz & Privatsphäre',
-      lastUpdated: 'Stand: Februar 2024',
+      lastUpdated: 'Stand: MÃ¤rz 2026',
       
       tabs: {
         overview: 'Übersicht',
