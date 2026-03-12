@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero-Carbon - Diagnostic Page</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #00846c 0%, #00eaaf 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 { font-size: 48px; margin-bottom: 20px; }
+        .status-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .check-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .check-item:last-child { border-bottom: none; }
+        .icon { font-size: 24px; margin-right: 15px; }
+        button {
+            background: white;
+            color: #00846c;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px 10px 10px 0;
+            transition: all 0.3s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        #console-output {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+            display: none;
+        }
+        .log-line { padding: 5px 0; }
+        .log-success { color: #00eaaf; }
+        .log-error { color: #ff6b6b; }
+        .log-info { color: #white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Zero-Carbon Platform Diagnostic</h1>
+        
+        <div class="status-box">
+            <h2 style="margin-bottom: 20px;">System Status</h2>
+            <div class="check-item">
+                <span class="icon">✅</span>
+                <div>
+                    <strong>Server Status:</strong> Running<br>
+                    <small>http://localhost:5173/</small>
+                </div>
+            </div>
+            <div class="check-item">
+                <span class="icon" id="html-icon">⏳</span>
+                <div>
+                    <strong>HTML Loading:</strong> <span id="html-status">Testing...</span>
+                </div>
+            </div>
+            <div class="check-item">
+                <span class="icon" id="react-icon">⏳</span>
+                <div>
+                    <strong>React App:</strong> <span id="react-status">Testing...</span>
+                </div>
+            </div>
+            <div class="check-item">
+                <span class="icon" id="js-icon">⏳</span>
+                <div>
+                    <strong>JavaScript:</strong> <span id="js-status">Enabled ✓</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-box">
+            <h2 style="margin-bottom: 20px;">Quick Actions</h2>
+            <button onclick="openMainSite()">🏠 Open Main Website</button>
+            <button onclick="testReact()">🧪 Test React App</button>
+            <button onclick="showConsole()">📋 Show Console Logs</button>
+            <button onclick="clearCache()">🗑️ Clear Cache Instructions</button>
+        </div>
+
+        <div id="console-output"></div>
+
+        <div class="status-box">
+            <h3>Troubleshooting Steps</h3>
+            <ol style="margin-top: 15px; line-height: 1.8;">
+                <li>Click "Open Main Website" button above</li>
+                <li>If blank page appears, press F12 key</li>
+                <li>Click "Console" tab in developer tools</li>
+                <li>Look for messages starting with ✓ or ❌</li>
+                <li>Take screenshot and share any red error messages</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        const log = (message, type = 'info') => {
+            const output = document.getElementById('console-output');
+            output.style.display = 'block';
+            const line = document.createElement('div');
+            line.className = `log-line log-${type}`;
+            line.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            output.appendChild(line);
+            output.scrollTop = output.scrollHeight;
+        };
+
+        function openMainSite() {
+            log('Opening main website...', 'info');
+            window.location.href = '/';
+        }
+
+        function testReact() {
+            log('Testing React app...', 'info');
+            fetch('/')
+                .then(response => response.text())
+                .then(html => {
+                    if (html.includes('root')) {
+                        log('✓ HTML contains root element', 'success');
+                        document.getElementById('html-icon').textContent = '✅';
+                        document.getElementById('html-status').textContent = 'OK ✓';
+                    } else {
+                        log('✗ HTML missing root element', 'error');
+                        document.getElementById('html-icon').textContent = '❌';
+                        document.getElementById('html-status').textContent = 'Error';
+                    }
+                    
+                    if (html.includes('main.jsx')) {
+                        log('✓ React entry point found', 'success');
+                        document.getElementById('react-icon').textContent = '✅';
+                        document.getElementById('react-status').textContent = 'Ready ✓';
+                    } else {
+                        log('✗ React entry point missing', 'error');
+                        document.getElementById('react-icon').textContent = '❌';
+                        document.getElementById('react-status').textContent = 'Not Found';
+                    }
+                })
+                .catch(error => {
+                    log('✗ Failed to fetch main page: ' + error.message, 'error');
+                    document.getElementById('html-icon').textContent = '❌';
+                    document.getElementById('react-icon').textContent = '❌';
+                });
+            
+            document.getElementById('js-icon').textContent = '✅';
+        }
+
+        function showConsole() {
+            const output = document.getElementById('console-output');
+            if (output.style.display === 'none') {
+                output.style.display = 'block';
+                log('Console output visible', 'info');
+            } else {
+                output.style.display = 'none';
+            }
+        }
+
+        function clearCache() {
+            log('To clear browser cache:', 'info');
+            log('1. Press Ctrl + Shift + Delete', 'info');
+            log('2. Select "Cached images and files"', 'info');
+            log('3. Click "Clear data"', 'info');
+            log('4. Reload the page (Ctrl + F5)', 'info');
+            alert('Clear Cache Instructions:\n\n1. Press Ctrl + Shift + Delete\n2. Select "Cached images and files"\n3. Click "Clear data"\n4. Reload page (Ctrl + F5)');
+        }
+
+        // Auto-test on load
+        document.getElementById('js-status').textContent = 'Enabled ✓';
+        document.getElementById('js-icon').textContent = '✅';
+        setTimeout(testReact, 500);
+
+        console.log('%c🔧 Zero-Carbon Diagnostic Page Loaded', 'color: #00eaaf; font-size: 20px; font-weight: bold;');
+        console.log('%cIf you see this, JavaScript is working!', 'color: white; font-size: 14px;');
+        console.log('%cMain website: http://localhost:5173/', 'color: #00eaaf; font-size: 14px;');
+    </script>
+</body>
+</html>

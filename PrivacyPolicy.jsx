@@ -19,7 +19,7 @@ const PrivacyPolicy = () => {
     en: {
       title: 'Privacy Policy',
       subtitle: 'GDPR / DSGVO Compliance',
-      lastUpdated: 'Last Updated: February 2024',
+      lastUpdated: 'Last Updated: March 2026',
       intro: 'Zero-Carbon UG ("we", "our", or "us") is committed to protecting your privacy and personal data. This Privacy Policy explains how we collect, use, process, and safeguard your information in compliance with the EU General Data Protection Regulation (GDPR) and German Federal Data Protection Act (BDSG).',
       sections: {
         controller: {
@@ -32,10 +32,6 @@ const PrivacyPolicy = () => {
             'Partnerships: partnerships@zero-carbon.de',
             'Support: support@zero-carbon.de',
             'Phone: +49 (0)176 47106180',
-            '',
-            'Data Protection Officer:',
-            'Dr. Maria Schmidt',
-            'Email: dpo@zero-carbon.de',
           ],
         },
         legalBasis: {
@@ -255,8 +251,6 @@ const PrivacyPolicy = () => {
             '• Request human review of automated decisions',
             '• Express your point of view',
             '• Contest the decision',
-            '',
-            'Contact dpo@zero-carbon.stream to exercise these rights.',
           ],
         },
         changes: {
@@ -282,7 +276,6 @@ const PrivacyPolicy = () => {
             'For privacy-related questions or to exercise your rights:',
             '',
             'Email: contact@zero-carbon.de',
-            'Data Protection Officer: dpo@zero-carbon.de',
             'Mail: Zero-Carbon UG, Attn: Privacy Team, Schacht Neu-Cöln 26, 45355 Essen, Germany',
             '',
             'If unsatisfied with our response, you can lodge a complaint with:',
@@ -299,7 +292,7 @@ const PrivacyPolicy = () => {
     de: {
       title: 'Datenschutzerklärung',
       subtitle: 'GDPR / DSGVO Konformität',
-      lastUpdated: 'Stand: Februar 2024',
+      lastUpdated: 'Stand: März 2026',
       intro: 'Zero-Carbon UG ("wir", "unser" oder "uns") verpflichtet sich zum Schutz Ihrer Privatsphäre und personenbezogenen Daten. Diese Datenschutzerklärung erläutert, wie wir Ihre Informationen gemäß der EU-Datenschutz-Grundverordnung (DSGVO) und dem Bundesdatenschutzgesetz (BDSG) erheben, verwenden, verarbeiten und schützen.',
       sections: {
         controller: {
@@ -312,10 +305,6 @@ const PrivacyPolicy = () => {
             'Partnerschaften: partnerships@zero-carbon.de',
             'Support: support@zero-carbon.de',
             'Telefon: +49 (0)176 47106180',
-            '',
-            'Datenschutzbeauftragter:',
-            'Dr. Maria Schmidt',
-            'E-Mail: dpo@zero-carbon.de',
           ],
         },
         legalBasis: {
@@ -535,8 +524,6 @@ const PrivacyPolicy = () => {
             '• Menschliche Überprüfung automatisierter Entscheidungen zu verlangen',
             '• Ihren Standpunkt zu äußern',
             '• Die Entscheidung anzufechten',
-            '',
-            'Kontaktieren Sie dpo@zero-carbon.stream zur Ausübung dieser Rechte.',
           ],
         },
         changes: {
@@ -562,7 +549,6 @@ const PrivacyPolicy = () => {
             'Bei datenschutzbezogenen Fragen oder zur Ausübung Ihrer Rechte:',
             '',
             'E-Mail: contact@zero-carbon.de',
-            'Datenschutzbeauftragter: dpo@zero-carbon.de',
             'Post: Zero-Carbon UG, z.Hd. Datenschutzteam, Schacht Neu-Cöln 26, 45355 Essen, Deutschland',
             '',
             'Bei Unzufriedenheit mit unserer Antwort können Sie Beschwerde einreichen bei:',
