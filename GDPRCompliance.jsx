@@ -39,9 +39,9 @@ const GDPRCompliance = () => {
         dpo: {
           title: 'Data Protection Officer',
           text: 'We have appointed a qualified Data Protection Officer (DPO) as required by Art. 37 GDPR:',
-          name: 'Dr. Maria Schmidt',
-          email: 'dpo@zero-carbon.de',
-          qualifications: 'Certified Data Protection Officer (TÜV), Legal Expert in EU Privacy Law',
+          name: ' ',
+          email: 'support@zero-carbon.de',
+          qualifications: ' ',
         },
         assessment: {
           title: 'Data Protection Impact Assessments (DPIA)',

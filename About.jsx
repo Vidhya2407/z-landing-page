@@ -19,6 +19,11 @@ import rohithVelishodImage from './Leadership_team/ROHITH_VELISHOD.jpeg';
 import sandeepKandappareddygariImage from './Leadership_team/Sandeep_Kandappareddygari.jpeg';
 import gopalJajalaImage from './Leadership_team/Gopal_Jajala.jpeg';
 import vidhyaBushanImage from './Leadership_team/Vidhya_Bushan.png';
+import peterHegedhusImage from './Leadership_team/Peter_Hegedhus.jpeg';
+import sridharReddyYasaImage from './Leadership_team/Sridhar_reddy_yasa.jpeg';
+import dirkSchnegelsbergImage from './Leadership_team/Dirk_Schnegelsberg.jpeg';
+import lakhmikanthImage from './Leadership_team/Lakhmikanth.jpeg';
+import karanAhulwliaImage from './Leadership_team/Karan_Ahulwlia.jpeg';
 
 const useScrollAnimation = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -588,95 +593,80 @@ const Team = () => {
 
   const t = (key) => getTranslation(language, key);
 
-  const team = language === 'de'
-    ? [
-        {
-          name: 'Rajeshwar Bachu',
-          role: 'Gründer & CEO',
-          bio: 'Visionärer Unternehmer, der Zero-Carbon UG 2019 mit der Überzeugung gründete, dass Technologie und Unterhaltung nicht auf Kosten des Planeten gehen sollten. Führt den Vorstoß in nachhaltiger digitaler Transformation mit über 15 Jahren Erfahrung in Tech-Unternehmertum und Klimainnovation.',
-          image: rajeshwarBachuImage
-        },
-        {
-          name: 'Hermann Arnold',
-          role: 'Investor',
-          bio: 'Hermann Arnold ist ein österreichischer Unternehmer, Startup-Investor und Beiratsmitglied, bekannt für die Gründung und Unterstützung mehrerer Technologie- und Innovationsunternehmen. Er ist Mitgründer und ehemaliger CEO des Talent-Management-Softwareunternehmens umantis und hat außerdem Initiativen wie START Global und btov mitgegründet, wodurch er das europäische Startup-Ökosystem maßgeblich mitgeprägt hat.',
-          image: hermannArnoldImage
-        },
-        {
-          name: 'Guido West',
-          role: 'CSO',
-          bio: 'Guido West ist ein in Düsseldorf ansässiger Unternehmer und Berater mit Fokus auf die Unterstützung von Greentech-Startups bei globalen Vertriebs- und Fundraising-Strategien. Er ist CEO von Zeroland und arbeitet mit klimafokussierten Gründern daran, ihre Unternehmen international zu skalieren. Zudem studierte er an der Johns Hopkins University School of Advanced International Studies und vertiefte damit seinen Hintergrund in internationalem Geschäft und Politik.',
-          image: guidoWestImage
-        },
-        {
-          name: 'ROHITH VELISHOD',
-          role: 'Technical Project Manager',
-          bio: 'Engagierter Fachmann mit der Überzeugung, dass diszipliniertes Projektmanagement der wichtigste Motor für nachhaltige technische Innovation ist. Mit Schwerpunkt auf der Steuerung des gesamten Projektlebenszyklus von der Idee bis zum Launch bringt er eine nachweisliche Erfolgsbilanz bei der Umsetzung skalierbarer digitaler Lösungen und beim Aufbau vertrauensvoller, leistungsstarker Engineering-Umgebungen mit.',
-          image: rohithVelishodImage
-        },
-        {
-          name: 'Sandeep Kandappareddygari',
-          role: 'Head of Human Resources and Operations',
-          bio: 'Globaler HR- und Recruiting-Spezialist mit mehr als 15 Jahren Erfahrung in Europa, den USA und Indien. Experte für End-to-End-Rekrutierung, Talentmanagement und Führungskräfteentwicklung. Nachgewiesene Erfolge bei der Einstellung technischer und spezialisierter Talente sowie bei der Durchführung wirkungsvoller Trainingsprogramme. Engagiert darin, HR-Strategie mit Unternehmenswachstum zu verbinden und leistungsstarke Organisationen aufzubauen.',
-          image: sandeepKandappareddygariImage
-        },
-        {
-          name: 'Gopal Jajala',
-          role: 'Simulation Engineer',
-          bio: 'Strategischer Ingenieur mit der Philosophie, dass Präzision in der virtuellen Umgebung der Schlüssel zu Exzellenz in der realen Welt ist. Mit Schwerpunkt auf ANSYS-gestützter Optimierung bringt er eine nachweisliche Erfolgsbilanz bei der Lösung komplexer technischer Herausforderungen durch fortgeschrittene Simulation mit und hilft dem Team, intelligentere, effizientere und robustere technische Lösungen zu entwickeln.',
-          image: gopalJajalaImage
-        },
-        {
-          name: 'Vidhya Bushan',
-          role: 'Full-Stack Developer',
-          bio: 'Full-Stack-Entwicklerin mit 5 Jahren Erfahrung im Aufbau moderner Webanwendungen. Erfahren in Frontend- und Backend-Entwicklung mit starkem Fokus auf skalierbare, effiziente und benutzerfreundliche Lösungen.',
-          image: vidhyaBushanImage
-        },
-      ]
-    : [
-        {
-          name: 'Rajeshwar Bachu',
-          role: 'Founder & CEO',
-          bio: 'Visionary entrepreneur who founded Zero-Carbon UG in 2019 with the belief that technology and entertainment should not come at the expense of the planet. Leading the charge in sustainable digital transformation with over 15 years of experience in tech entrepreneurship and climate innovation.',
-          image: rajeshwarBachuImage
-        },
-        {
-          name: 'Hermann Arnold',
-          role: 'Investor',
-          bio: 'Hermann Arnold is an Austrian entrepreneur, startup investor, and board member known for founding and supporting multiple technology and innovation ventures. He is the co-founder and former CEO of the talent-management software company umantis and has also co-founded initiatives such as START Global and btov, contributing significantly to the European startup ecosystem.',
-          image: hermannArnoldImage
-        },
-        {
-          name: 'Guido West',
-          role: 'CSO',
-          bio: 'Guido West is a Dusseldorf-based entrepreneur and advisor focused on supporting greentech startups with global sales and fundraising strategies. He is the CEO of Zeroland and works with climate-focused founders to scale their businesses internationally. He also studied at Johns Hopkins University School of Advanced International Studies, strengthening his background in international business and policy.',
-          image: guidoWestImage
-        },
-        {
-          name: 'ROHITH VELISHOD',
-          role: 'Technical Project Manager',
-          bio: 'Dedicated professional driven by the conviction that disciplined project governance is the primary engine for sustainable technical innovation. Specializing in navigating the full project lifecycle from ideation to launch, they bring a proven track record of delivering scalable digital solutions and building high-trust, high-performing engineering environments.',
-          image: rohithVelishodImage
-        },
-        {
-          name: 'Sandeep Kandappareddygari',
-          role: 'Head of Human Resources and Operations',
-          bio: 'Global HR and Recruitment Specialist with 15+ years of experience across Europe, USA, and India. Expert in end-to-end recruitment, talent management, and leadership development. Proven success in hiring technical and specialist talent and delivering impactful training programs. Committed to aligning HR strategy with business growth and building high-performing organizations.',
-          image: sandeepKandappareddygariImage
-        },
-        {
-          name: 'Gopal Jajala',
-          role: 'Simulation Engineer',
-          bio: 'Strategic engineer who operates with the philosophy that precision in the virtual environment is the key to excellence in the physical world. Specializing in ANSYS-driven optimization, they bring a proven track record of solving intricate engineering challenges through advanced simulation, helping the team build smarter, more efficient, and more resilient technical solutions.',
-          image: gopalJajalaImage
-        },
-        {
-          name: 'Vidhya Bushan',
-          role: 'Full-Stack Developer',
-          bio: 'Full Stack Developer with 5 years of experience in building modern web applications. Experienced in both front-end and back-end development, with a strong focus on creating scalable, efficient, and user-friendly solutions.',
-          image: vidhyaBushanImage
-        },
-      ];
+  const team = [
+    {
+      name: t('about.team1Name'),
+      role: t('about.team1Role'),
+      bio: t('about.team1Bio'),
+      image: rajeshwarBachuImage,
+    },
+    {
+      name: t('about.team2Name'),
+      role: t('about.team2Role'),
+      bio: t('about.team2Bio'),
+      image: karanAhulwliaImage,
+    },
+    {
+      name: t('about.team3Name'),
+      role: t('about.team3Role'),
+      bio: t('about.team3Bio'),
+      image: dirkSchnegelsbergImage,
+    },
+    {
+      name: t('about.team4Name'),
+      role: t('about.team4Role'),
+      bio: t('about.team4Bio'),
+      image: peterHegedhusImage,
+    },
+    {
+      name: t('about.team5Name'),
+      role: t('about.team5Role'),
+      bio: t('about.team5Bio'),
+      image: guidoWestImage,
+    },
+    {
+      name: t('about.team6Name'),
+      role: t('about.team6Role'),
+      bio: t('about.team6Bio'),
+      image: hermannArnoldImage,
+    },
+    {
+      name: t('about.team7Name'),
+      role: t('about.team7Role'),
+      bio: t('about.team7Bio'),
+      image: sridharReddyYasaImage,
+    },
+    {
+      name: t('about.team8Name'),
+      role: t('about.team8Role'),
+      bio: t('about.team8Bio'),
+      image: lakhmikanthImage,
+    },
+    {
+      name: t('about.team9Name'),
+      role: t('about.team9Role'),
+      bio: t('about.team9Bio'),
+      image: rohithVelishodImage,
+    },
+    {
+      name: t('about.team10Name'),
+      role: t('about.team10Role'),
+      bio: t('about.team10Bio'),
+      image: sandeepKandappareddygariImage,
+    },
+    {
+      name: t('about.team11Name'),
+      role: t('about.team11Role'),
+      bio: t('about.team11Bio'),
+      image: gopalJajalaImage,
+    },
+    {
+      name: t('about.team12Name'),
+      role: t('about.team12Role'),
+      bio: t('about.team12Bio'),
+      image: vidhyaBushanImage,
+    },
+  ];
 
   const styles = {
     section: {
@@ -734,6 +724,7 @@ const Team = () => {
       width: '100%',
       height: '100%',
       objectFit: 'cover',
+      objectPosition: 'center top',
       borderRadius: '100%',
     },
     info: {
@@ -769,8 +760,8 @@ const Team = () => {
         </div>
         <div style={styles.grid}>
           {team.map((member, i) => (
-            <div 
-              key={i} 
+            <div
+              key={i}
               style={{
                 ...styles.card,
                 opacity: isVisible ? 1 : 0,

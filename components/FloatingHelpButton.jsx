@@ -109,7 +109,7 @@ const FloatingHelpButton = () => {
   const menuItems = [
     { icon: '💬', label: text.chat, action: 'chat' },
     { icon: '📧', label: text.contact, href: '#contact' },
-    { icon: '📚', label: text.docs, href: '#platform-api' },
+    //{ icon: '📚', label: text.docs, href: '#platform-api' },
   ];
 
   const handleMenuItemClick = (item) => {
@@ -184,7 +184,7 @@ const FloatingHelpButton = () => {
           title={text.help}
         >
           {isExpanded ? text.close : text.ecoAssistant}
-          {!isExpanded && <span style={styles.badge}>3</span>}
+          {!isExpanded && <span style={styles.badge}>2</span>}
         </button>
       </div>
 
